@@ -1,46 +1,26 @@
-# 🎮 KAWAII 15-GAME ARCADE 🎀 • ZERO KATA & 14 FUN GAMES
+# ⚡ NEXUS 20 // CYBER ARCADE VAULT 🔥
 
-A joyful, mobile-first **15-Game Multi-Game Arcade** featuring an interactive **Games Hub** intro screen, **Zero Kata (Tic-Tac-Toe)**, **14 exciting pastel games**, and bonus classics (**Stone Paper Scissor 1P/2P/3P** & **Baby Memory Cards**)! Zero frameworks, zero build step — 100% pure HTML5, CSS3, Canvas, SVG, and Vanilla JavaScript.
+A bold **20-Game Cyber-Neon Arcade Vault** built for college students and gamers — featuring **Zero Kata (Tic-Tac-Toe)**, **5 Crazy Unique Originals**, multiplayer party games (1P, 2P & 3P), brain puzzles, and classic arcade action. Zero frameworks, zero build steps — 100% pure HTML5, CSS3, Canvas, SVG, and Vanilla JavaScript.
 
 🎮 **Play Online**: [https://pra27-06.github.io/tic-tac-toe/](https://pra27-06.github.io/tic-tac-toe/)
 
 ---
 
-## 🕹️ All 15 Arcade Games
-
-### 🎲 Board & Party Games
-1. **🌸 Zero Kata (Tic-Tac-Toe)** — 1P vs Minimax Baby Bot (3 levels) & 2P Pass & Play, 4 cute baby themes, undo, and animated strike line.
-2. **🔴 Connect 4 Drop** — 1P vs Smart Bot & 2P on a 7×6 pastel drop board.
-3. **⭐ Dots & Boxes** — 1P vs Bot, 2P & 3P line-connecting square capture strategy.
-4. **🎲 Snakes & Ladders** — 1P vs Bot, 2P & 3P colorful 10×10 race with ladders & sleepy snakes.
-5. **🏏 Hand Cricket Duel** — 1P vs Bot & 2P finger-number (1–6) batting/bowling duel.
-6. **⚡ Fastest Tap Duel** — 1P, 2P & 3P reaction speed party battle with false-start detection.
-
-### 🧩 Brain & Puzzle Games
-7. **👑 2048 Cute Merge** — Slide & merge baby items (Pacifier ➔ Teddy ➔ 2048 Crown) with keyboard, swipe, or D-pad.
-8. **🔤 Word Guess (Wordle)** — 1P random 5-letter words or 2P friend secret-word challenge.
-9. **🎈 Save the Balloons (Hangman)** — Guess hidden words before 6 pastel balloons pop (1P & 2P).
-10. **🌷 Garden Minesweeper** — Uncover safe flowers and flag hidden sleeping bumblebees.
-11. **🧩 Sliding 15-Puzzle** — Solvable 4×4 tile scramble with move counter and stopwatch.
-
-### ⚡ Fast Action & Classic Arcade
-12. **🐛 Candy Snake** — Guide a colorful caterpillar to eat strawberries & cupcakes on HTML5 Canvas.
-13. **🐥 Flappy Duckling** — Tap or press Spacebar to fly through rainbow candy pipes.
-14. **🐰 Whac-a-Bunny** — 30-second reflex sprint tapping bunnies & golden stars while avoiding bombs.
-15. **🏓 Pastel Pong & Bricks** — Switch between 1P Brick Breaker & Pastel Pong vs Bot!
-
-### 🎁 Bonus Classics (Also Included)
-- **✂️ Stone Paper Scissor** — 1P vs Machine, 2P Pass & Play, and 3P Battle Royale!
-- **🧸 Baby Memory Cards** — 4×4 cute animal pair-matching mini-game.
+## 🔥 5 Unique Originals (#16 – #20)
+16. **🌀 Quantum Zero Kata** — Infinite 3-piece Tic-Tac-Toe where draws are impossible! Your 4th move vanishes your oldest piece.
+17. **💣 Mind-Reader Bluff** — 1P/2P/3P game-theory chaos: secretly pick **GREED**, **SPLIT**, or **SABOTAGE** to steal pots or trap friends!
+18. **🧠 Stroop Chaos** — Ink color vs written word glitch test with a flipping rule and shrinking laser timer.
+19. **🪞 Mirror Maze Escape** — Control two bots simultaneously across 5 levels where the Magenta bot moves in the exact opposite direction!
+20. **📈 Crash Multiplier** — Watch the rocket multiplier climb live (`1.00x → 10x+`) and hit Cash Out (`A` / `Space` / `L` or tap) before it crashes!
 
 ---
 
-## 🚀 GitHub Pages Deployment
-
-1. Open repository **Settings ➔ Pages**.
-2. Set Source to **GitHub Actions** (or **Deploy from a branch** ➔ `gh-pages` / `main`).
-3. Play live at **`https://pra27-06.github.io/tic-tac-toe/`**.
+## 🕹️ Full 20-Game Lineup + Bonus Classics
+- **Board & Party (#01–#06)**: Zero Kata (Tic-Tac-Toe), Connect 4 Drop, Dots & Boxes (1P/2P/3P), Snakes & Ladders (1P/2P/3P), Hand Cricket Duel (1P/2P), Fastest Tap Duel (1P/2P/3P).
+- **Brain & Logic (#07–#11)**: 2048 Cyber Core, Word Guess (Wordle 1P/2P), Shield Breach (Hangman 1P/2P), Cyber Minesweeper, Sliding 15-Puzzle.
+- **Fast Action (#12–#15)**: Neon Cyber Snake, Flappy Cyber Drone, Whac-a-Glitch (30s Rush), Cyber Pong & Bricks (1P/Bot).
+- **Bonus Classics**: Stone Paper Scissor (`1P` / `2P` / `3P Battle Royale`) & Cyber Memory Matrix (`4×4`).
 
 ---
 
-Crafted with 💖 by [Prachi Bhalla](https://github.com/pra27-06)
+Crafted with ⚡ by [Prachi Bhalla](https://github.com/pra27-06)

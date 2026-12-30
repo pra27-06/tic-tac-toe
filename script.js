@@ -262,28 +262,28 @@
   // ==========================================================================
   const ZK_PALETTES = [
     {
-      id: 'baby-girl-boy',
-      name: 'Baby Girl & Boy',
-      p1: { label: 'Baby Kata', name: 'Baby Kata', color: '#ff6584', grad: ['#ff7597', '#ff5277'], blush: '#ff7597' },
-      p2: { label: 'Baby Zero', name: 'Baby Zero', botName: 'Baby Bot', color: '#0284c7', grad: ['#38bdf8', '#0284c7'], blush: '#ff7675' }
+      id: 'cyber-neon',
+      name: 'Cyber Neon',
+      p1: { label: 'Kata (X)', name: 'Kata (X)', color: '#ff2e93', grad: ['#ff2e93', '#c026d3'], glow: '#ff2e93' },
+      p2: { label: 'Zero (O)', name: 'Zero (O)', botName: 'Cyber AI', color: '#00f5d4', grad: ['#00f5d4', '#0284c7'], glow: '#00f5d4' }
     },
     {
-      id: 'teddy-duckling',
-      name: 'Teddy & Duckling',
-      p1: { label: 'Teddy Kata', name: 'Teddy Kata', color: '#c27803', grad: ['#e59819', '#b45309'], blush: '#f87171' },
-      p2: { label: 'Duckling Zero', name: 'Duckling Zero', botName: 'Baby Bot', color: '#eab308', grad: ['#fde047', '#eab308'], blush: '#fb7185' }
+      id: 'tokyo-synth',
+      name: 'Tokyo Synth',
+      p1: { label: 'Kata (X)', name: 'Kata (X)', color: '#f97316', grad: ['#fb923c', '#ef4444'], glow: '#f97316' },
+      p2: { label: 'Zero (O)', name: 'Zero (O)', botName: 'Synth AI', color: '#a855f7', grad: ['#c084fc', '#7c3aed'], glow: '#a855f7' }
     },
     {
-      id: 'baby-bunny-kitty',
-      name: 'Bunny & Kitty',
-      p1: { label: 'Baby Bunny', name: 'Baby Bunny', color: '#f43f5e', grad: ['#fb7185', '#e11d48'], blush: '#fb7185' },
-      p2: { label: 'Baby Kitty', name: 'Baby Kitty', botName: 'Kitty Bot', color: '#8b5cf6', grad: ['#a78bfa', '#7c3aed'], blush: '#f472b6' }
+      id: 'crimson-gold',
+      name: 'Crimson Gold',
+      p1: { label: 'Kata (X)', name: 'Kata (X)', color: '#ef4444', grad: ['#f87171', '#dc2626'], glow: '#ef4444' },
+      p2: { label: 'Zero (O)', name: 'Zero (O)', botName: 'Gold AI', color: '#ffd60a', grad: ['#fde047', '#eab308'], glow: '#ffd60a' }
     },
     {
-      id: 'pacifier-rattle',
-      name: 'Pacifier & Rattle',
-      p1: { label: 'Pacifier Kata', name: 'Pacifier Kata', color: '#ec4899', grad: ['#f472b6', '#db2777'], blush: '#fb7185' },
-      p2: { label: 'Rattle Zero', name: 'Rattle Zero', botName: 'Rattle Bot', color: '#10b981', grad: ['#34d399', '#059669'], blush: '#f87171' }
+      id: 'toxic-acid',
+      name: 'Toxic Acid',
+      p1: { label: 'Kata (X)', name: 'Kata (X)', color: '#80ff72', grad: ['#80ff72', '#10b981'], glow: '#80ff72' },
+      p2: { label: 'Zero (O)', name: 'Zero (O)', botName: 'Acid AI', color: '#38bdf8', grad: ['#38bdf8', '#2563eb'], glow: '#38bdf8' }
     }
   ];
 
@@ -295,9 +295,9 @@
 
   function getCuteBabyKataSvg(palette, idSuffix = 'main') {
     const grad = palette.p1.grad;
-    const blush = palette.p1.blush;
-    const gradId = `kataBabyGrad_${idSuffix}`;
-    const shadowId = `kShadow_${idSuffix}`;
+    const glow = palette.p1.glow;
+    const gradId = `kataNeonGrad_${idSuffix}`;
+    const shadowId = `kGlow_${idSuffix}`;
 
     return `
       <svg class="mark-svg mark-kata" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
@@ -306,33 +306,22 @@
             <stop offset="0%" stop-color="${grad[0]}" />
             <stop offset="100%" stop-color="${grad[1]}" />
           </linearGradient>
-          <filter id="${shadowId}" x="-20%" y="-20%" width="140%" height="140%">
-            <feDropShadow dx="0" dy="4" stdDeviation="4" flood-color="${grad[1]}" flood-opacity="0.32"/>
+          <filter id="${shadowId}" x="-25%" y="-25%" width="150%" height="150%">
+            <feDropShadow dx="0" dy="0" stdDeviation="4" flood-color="${glow}" flood-opacity="0.75"/>
           </filter>
         </defs>
-        <line x1="22" y1="22" x2="78" y2="78" stroke="url(#${gradId})" stroke-width="17" stroke-linecap="round" filter="url(#${shadowId})" />
-        <line x1="78" y1="22" x2="22" y2="78" stroke="url(#${gradId})" stroke-width="17" stroke-linecap="round" filter="url(#${shadowId})" />
-        <circle cx="50" cy="50" r="19" fill="#fff6ec" filter="url(#${shadowId})" />
-        <path d="M 50 31 Q 54 26 48 24 Q 45 28 50 31" fill="#c48a56" />
-        <circle cx="43" cy="48" r="3" fill="#373244" />
-        <circle cx="57" cy="48" r="3" fill="#373244" />
-        <circle cx="42" cy="46.5" r="1.2" fill="#ffffff" />
-        <circle cx="56" cy="46.5" r="1.2" fill="#ffffff" />
-        <ellipse cx="38" cy="53" rx="3.5" ry="2" fill="${blush}" opacity="0.85" />
-        <ellipse cx="62" cy="53" rx="3.5" ry="2" fill="${blush}" opacity="0.85" />
-        <ellipse cx="50" cy="56" rx="5.5" ry="4" fill="${grad[0]}" />
-        <circle cx="50" cy="56" r="2.2" fill="#ffffff" />
-        <path d="M 47 59 Q 50 64 53 59" stroke="${grad[0]}" stroke-width="2" fill="none" stroke-linecap="round" />
-        <path d="M 75 16 Q 78 21 83 22 Q 78 23 75 28 Q 74 23 69 22 Q 74 21 75 16 Z" fill="#fff375" opacity="0.9" />
+        <line x1="20" y1="20" x2="80" y2="80" stroke="url(#${gradId})" stroke-width="15" stroke-linecap="round" filter="url(#${shadowId})" />
+        <line x1="80" y1="20" x2="20" y2="80" stroke="url(#${gradId})" stroke-width="15" stroke-linecap="round" filter="url(#${shadowId})" />
+        <circle cx="50" cy="50" r="6" fill="#ffffff" opacity="0.9" />
       </svg>
     `;
   }
 
   function getCuteBabyZeroSvg(palette, idSuffix = 'main') {
     const grad = palette.p2.grad;
-    const blush = palette.p2.blush;
-    const gradId = `zeroBabyGrad_${idSuffix}`;
-    const shadowId = `zShadow_${idSuffix}`;
+    const glow = palette.p2.glow;
+    const gradId = `zeroNeonGrad_${idSuffix}`;
+    const shadowId = `zGlow_${idSuffix}`;
 
     return `
       <svg class="mark-svg mark-zero" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
@@ -341,25 +330,12 @@
             <stop offset="0%" stop-color="${grad[0]}" />
             <stop offset="100%" stop-color="${grad[1]}" />
           </linearGradient>
-          <filter id="${shadowId}" x="-20%" y="-20%" width="140%" height="140%">
-            <feDropShadow dx="0" dy="4" stdDeviation="4" flood-color="${grad[1]}" flood-opacity="0.32"/>
+          <filter id="${shadowId}" x="-25%" y="-25%" width="150%" height="150%">
+            <feDropShadow dx="0" dy="0" stdDeviation="4" flood-color="${glow}" flood-opacity="0.75"/>
           </filter>
         </defs>
-        <circle cx="50" cy="50" r="32" stroke="url(#${gradId})" stroke-width="16" fill="none" filter="url(#${shadowId})" />
-        <path d="M 36 21 Q 50 11 64 21 Q 50 17 36 21 Z" fill="${grad[0]}" />
-        <circle cx="50" cy="12" r="3.5" fill="#fde047" />
-        <circle cx="50" cy="50" r="19" fill="#fff6ec" filter="url(#${shadowId})" />
-        <path d="M 50 31 Q 46 26 52 24 Q 55 28 50 31" fill="#c48a56" />
-        <circle cx="43" cy="48" r="3" fill="#373244" />
-        <circle cx="57" cy="48" r="3" fill="#373244" />
-        <circle cx="42" cy="46.5" r="1.2" fill="#ffffff" />
-        <circle cx="56" cy="46.5" r="1.2" fill="#ffffff" />
-        <ellipse cx="38" cy="53" rx="3.5" ry="2" fill="${blush}" opacity="0.85" />
-        <ellipse cx="62" cy="53" rx="3.5" ry="2" fill="${blush}" opacity="0.85" />
-        <ellipse cx="50" cy="56" rx="5.5" ry="4" fill="${grad[0]}" />
-        <circle cx="50" cy="56" r="2.2" fill="#ffffff" />
-        <path d="M 47 59 Q 50 64 53 59" stroke="${grad[0]}" stroke-width="2" fill="none" stroke-linecap="round" />
-        <path d="M 80 44 Q 82 48 86 49 Q 82 50 80 54 Q 79 50 75 49 Q 79 48 80 44 Z" fill="#fff375" opacity="0.9" />
+        <circle cx="50" cy="50" r="31" stroke="url(#${gradId})" stroke-width="15" fill="none" filter="url(#${shadowId})" />
+        <circle cx="50" cy="50" r="17" stroke="#ffffff" stroke-width="2" stroke-dasharray="6 6" fill="none" opacity="0.45" />
       </svg>
     `;
   }
@@ -396,7 +372,7 @@
   // ==========================================================================
   // 5. BONUS MEMORY CARDS LOGIC
   // ==========================================================================
-  const MEMO_ICONS = ['🧸', '🐥', '🐰', '🐱', '🍼', '👶', '⭐', '💖'];
+  const MEMO_ICONS = ['👾', '⚡', '💎', '🔥', '🚀', '🎯', '🛸', '👑'];
 
   // ==========================================================================
   // 6. MASTER ARCADE APPLICATION
@@ -981,15 +957,15 @@
       if (this.zkIsGameOver) return;
 
       if (this.zkCurrentTurn === 'p1') {
-        this.dom.zkStatusAvatar.innerHTML = '👶';
-        this.dom.zkStatusText.textContent = `${p.p1.name}'s turn! Tap a tile~`;
+        this.dom.zkStatusAvatar.innerHTML = '⚡';
+        this.dom.zkStatusText.textContent = `${p.p1.name}'s turn! Strike a cell!`;
       } else {
         if (this.zkGameMode === 'pve') {
           this.dom.zkStatusAvatar.innerHTML = '🤖';
-          this.dom.zkStatusText.textContent = `${p.p2.botName} is babbling happily... ✨`;
+          this.dom.zkStatusText.textContent = `${p.p2.botName} is calculating... ⚡`;
         } else {
-          this.dom.zkStatusAvatar.innerHTML = '🍼';
-          this.dom.zkStatusText.textContent = `${p.p2.name}'s turn! Make a cozy move~`;
+          this.dom.zkStatusAvatar.innerHTML = '🔥';
+          this.dom.zkStatusText.textContent = `${p.p2.name}'s turn! Strike back!`;
         }
       }
     }
@@ -1152,7 +1128,7 @@
         const p = this.currentZkPalette;
         const avatar = win.player === 'p1' ? getCuteBabyKataSvg(p, 'win_m') : getCuteBabyZeroSvg(p, 'win_m');
         const winnerName = win.player === 'p1' ? p.p1.name : (this.zkGameMode === 'pve' ? p.p2.botName : p.p2.name);
-        this.openVictoryModal(avatar, `Yay! ${winnerName} Won!`, 'What a sensational cute victory! 🎈', this.zkStreak);
+        this.openVictoryModal(avatar, `${winnerName} Dominated!`, 'Clean 3-in-a-row tactical sweep! 🔥', this.zkStreak);
       }, 500);
     }
 
@@ -1166,11 +1142,11 @@
       this.updateZkActiveCard();
 
       this.sound.playDraw();
-      this.dom.zkStatusAvatar.innerHTML = '🍼';
-      this.dom.zkStatusText.textContent = "It's a cozy tie! You both played so sweetly!";
+      this.dom.zkStatusAvatar.innerHTML = '⚡';
+      this.dom.zkStatusText.textContent = "Deadlock Tie! Try Quantum Zero Kata for zero draws!";
 
       setTimeout(() => {
-        this.openVictoryModal('🍼', "It's a Cozy Tie!", "Two sweet little babies matched each other move for move! 🎀", 0);
+        this.openVictoryModal('⚡', "Deadlock Tie!", "Equal tactical match! Run it back or try Quantum Zero Kata! 🔥", 0);
       }, 500);
     }
 
@@ -1405,15 +1381,15 @@
 
     setupRpsUi() {
       if (this.rpsMode === '1p') {
-        this.dom.rpsBadgeP1.textContent = '👶 You';
+        this.dom.rpsBadgeP1.textContent = '⚡ You';
         this.dom.rpsBadgeP2.textContent = '🤖 Machine';
         this.dom.podiumLabelP1.textContent = 'You';
         this.dom.podiumLabelP2.textContent = 'Machine';
         this.dom.rpsCardP3.classList.add('hidden');
         this.dom.rpsPodiumP3.classList.add('hidden');
       } else if (this.rpsMode === '2p') {
-        this.dom.rpsBadgeP1.textContent = '👶 Player 1';
-        this.dom.rpsBadgeP2.textContent = '🍼 Player 2';
+        this.dom.rpsBadgeP1.textContent = '⚡ Player 1';
+        this.dom.rpsBadgeP2.textContent = '🔥 Player 2';
         this.dom.podiumLabelP1.textContent = 'Player 1';
         this.dom.podiumLabelP2.textContent = 'Player 2';
         this.dom.rpsCardP3.classList.add('hidden');
@@ -1423,22 +1399,22 @@
         this.dom.rpsPodiumP3.classList.remove('hidden');
 
         if (this.rpsSubMode === '1h2b') {
-          this.dom.rpsBadgeP1.textContent = '👶 You';
+          this.dom.rpsBadgeP1.textContent = '⚡ You';
           this.dom.rpsBadgeP2.textContent = '🤖 Bot 1';
           this.dom.rpsBadgeP3.textContent = '🤖 Bot 2';
           this.dom.podiumLabelP1.textContent = 'You';
           this.dom.podiumLabelP2.textContent = 'Bot 1';
           this.dom.podiumLabelP3.textContent = 'Bot 2';
         } else if (this.rpsSubMode === '3h') {
-          this.dom.rpsBadgeP1.textContent = '👶 Player 1';
-          this.dom.rpsBadgeP2.textContent = '🍼 Player 2';
-          this.dom.rpsBadgeP3.textContent = '🧸 Player 3';
+          this.dom.rpsBadgeP1.textContent = '⚡ Player 1';
+          this.dom.rpsBadgeP2.textContent = '🔥 Player 2';
+          this.dom.rpsBadgeP3.textContent = '💎 Player 3';
           this.dom.podiumLabelP1.textContent = 'Player 1';
           this.dom.podiumLabelP2.textContent = 'Player 2';
           this.dom.podiumLabelP3.textContent = 'Player 3';
         } else if (this.rpsSubMode === '2h1b') {
-          this.dom.rpsBadgeP1.textContent = '👶 Player 1';
-          this.dom.rpsBadgeP2.textContent = '🍼 Player 2';
+          this.dom.rpsBadgeP1.textContent = '⚡ Player 1';
+          this.dom.rpsBadgeP2.textContent = '🔥 Player 2';
           this.dom.rpsBadgeP3.textContent = '🤖 Bot 3';
           this.dom.podiumLabelP1.textContent = 'Player 1';
           this.dom.podiumLabelP2.textContent = 'Player 2';
@@ -1759,7 +1735,7 @@
         card.dataset.index = idx;
 
         card.innerHTML = `
-          <div class="memo-face front">🎀</div>
+          <div class="memo-face front">⚡</div>
           <div class="memo-face back">${icon}</div>
         `;
 
@@ -1800,7 +1776,7 @@
           clearInterval(this.memoTimerInterval);
           this.confetti.burst(85);
           setTimeout(() => {
-            this.openVictoryModal('🧸', 'Memory Master!', `You matched all pairs in ${this.memoMoveCount} moves! 🎉`, 1);
+            this.openVictoryModal('👾', 'Matrix Cleared!', `Matched all 8 pairs in ${this.memoMoveCount} moves! 🔥`, 1);
           }, 450);
         }
       } else {

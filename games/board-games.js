@@ -33,9 +33,9 @@
             <button class="dyn-pill-tab" data-m="pvp">👥 2 Players</button>
           </div>
           <div class="dyn-stats-row">
-            <div class="dyn-stat-box active-turn" id="c4-s1"><div class="dyn-stat-lbl">🔴 Pink</div><div class="dyn-stat-val" id="c4-v1">0</div></div>
+            <div class="dyn-stat-box active-turn" id="c4-s1"><div class="dyn-stat-lbl">🔴 Crimson</div><div class="dyn-stat-val" id="c4-v1">0</div></div>
             <div class="dyn-stat-box"><div class="dyn-stat-lbl">🤝 Ties</div><div class="dyn-stat-val" id="c4-vd">0</div></div>
-            <div class="dyn-stat-box" id="c4-s2"><div class="dyn-stat-lbl" id="c4-l2">🟡 Bot</div><div class="dyn-stat-val" id="c4-v2">0</div></div>
+            <div class="dyn-stat-box" id="c4-s2"><div class="dyn-stat-lbl" id="c4-l2">🩵 Cyber Bot</div><div class="dyn-stat-val" id="c4-v2">0</div></div>
           </div>
         </div>
         <div class="turn-banner" id="c4-banner"><span class="status-avatar">🔴</span><span class="status-text" id="c4-status">Pink's turn! Tap any column~</span></div>
@@ -55,7 +55,7 @@
         stage.querySelector('#c4-v1').textContent = scores.p1;
         stage.querySelector('#c4-v2').textContent = scores.p2;
         stage.querySelector('#c4-vd').textContent = scores.draw;
-        stage.querySelector('#c4-l2').textContent = mode === 'pve' ? '🟡 Bot' : '🟡 Gold';
+        stage.querySelector('#c4-l2').textContent = mode === 'pve' ? '🩵 Cyber Bot' : '🩵 Cyan';
       };
 
       const getOpenRow = (b, col) => {
@@ -110,7 +110,7 @@
         turn = 1;
         gameOver = false;
         winCells = [];
-        statusEl.textContent = "Pink's turn! Tap any column~";
+        statusEl.textContent = "Crimson's turn! Drop a disc~";
         render();
       };
 
@@ -169,10 +169,10 @@
           render();
           app.sound.playWin();
           app.confetti.burst(70);
-          const name = turn === 1 ? 'Pink Baby' : (mode === 'pve' ? 'Yellow Bot' : 'Gold Baby');
-          statusEl.textContent = `🎉 ${name} connected 4 and WON!`;
+          const name = turn === 1 ? 'Crimson' : (mode === 'pve' ? 'Cyber Bot' : 'Cyan');
+          statusEl.textContent = `🔥 ${name} connected 4 and WON!`;
           setTimeout(() => {
-            app.openVictoryModal(turn === 1 ? '🔴' : '🟡', `${name} Wins!`, '4 tokens lined up in a row! 🎉', 0, resetRound);
+            app.openVictoryModal(turn === 1 ? '🔴' : '🩵', `${name} Wins!`, '4 discs lined up in a row! 🔥', 0, resetRound);
           }, 450);
           return;
         }
@@ -183,17 +183,17 @@
           updateScores();
           render();
           app.sound.playDraw();
-          statusEl.textContent = "🤝 Board is full! Cozy Draw!";
+          statusEl.textContent = "🤝 Grid locked! Draw!";
           return;
         }
 
         turn = turn === 1 ? 2 : 1;
         render();
         if (mode === 'pve' && turn === 2) {
-          statusEl.textContent = '🤖 Yellow Bot is thinking...';
+          statusEl.textContent = '🤖 Cyber Bot is calculating...';
           aiTimer = setTimeout(() => handleDrop(chooseBotCol(), true), 420);
         } else {
-          statusEl.textContent = turn === 1 ? "🔴 Pink's turn!" : "🟡 Gold's turn!";
+          statusEl.textContent = turn === 1 ? "🔴 Crimson's turn!" : "🩵 Cyan's turn!";
         }
       };
 
@@ -454,7 +454,7 @@
     title: '🎲 Snakes & Ladders',
     rules: [
       'Play <strong>1P vs Bot</strong>, <strong>2 Players</strong>, or <strong>3 Players</strong>!',
-      'Roll the dice to move your cute baby token from 1 to 100.',
+      'Roll the dice to race your cyber token from tile 1 to 100.',
       'Land on a <strong>🌈 Ladder</strong> bottom to climb up, or a <strong>🐍 Sleepy Snake</strong> head to slide down!'
     ],
     mount(stage, app) {
@@ -479,9 +479,9 @@
             <button class="dyn-pill-tab" data-m="3p">🌟 3 Players</button>
           </div>
           <div class="dyn-stats-row" id="snl-stats">
-            <div class="dyn-stat-box active-turn" id="snl-c0"><div class="dyn-stat-lbl" id="snl-l0">👶 You</div><div class="dyn-stat-val" id="snl-p0">1</div></div>
+            <div class="dyn-stat-box active-turn" id="snl-c0"><div class="dyn-stat-lbl" id="snl-l0">⚡ You</div><div class="dyn-stat-val" id="snl-p0">1</div></div>
             <div class="dyn-stat-box" id="snl-c1"><div class="dyn-stat-lbl" id="snl-l1">🤖 Bot</div><div class="dyn-stat-val" id="snl-p1">1</div></div>
-            <div class="dyn-stat-box" id="snl-c2" style="display:none"><div class="dyn-stat-lbl">🧸 P3</div><div class="dyn-stat-val" id="snl-p2">1</div></div>
+            <div class="dyn-stat-box" id="snl-c2" style="display:none"><div class="dyn-stat-lbl">💎 P3</div><div class="dyn-stat-val" id="snl-p2">1</div></div>
           </div>
         </div>
         <div class="turn-banner"><span class="status-avatar">🪜</span><span class="status-text" id="snl-status">Tap Roll Dice to start!</span></div>
@@ -550,7 +550,7 @@
       };
 
       const renderTokens = () => {
-        const emojis = ['👶', mode === '1p' ? '🤖' : '🍼', '🧸'];
+        const emojis = ['⚡', mode === '1p' ? '🤖' : '🔥', '💎'];
         const bgs = ['#ff7597', '#38bdf8', '#a855f7'];
         const offsets = [[-1.6, -1.6], [1.6, 1.6], [-1.6, 1.6]];
         tokensEl.innerHTML = '';
@@ -577,8 +577,8 @@
         diceEl.textContent = '🎲';
         diceEl.classList.remove('rolling');
         rollBtn.disabled = false;
-        stage.querySelector('#snl-l0').textContent = mode === '1p' ? '👶 You' : '👶 P1';
-        stage.querySelector('#snl-l1').textContent = mode === '1p' ? '🤖 Bot' : '🍼 P2';
+        stage.querySelector('#snl-l0').textContent = mode === '1p' ? '⚡ You' : '⚡ P1';
+        stage.querySelector('#snl-l1').textContent = mode === '1p' ? '🤖 Bot' : '🔥 P2';
         stage.querySelector('#snl-c2').style.display = mode === '3p' ? 'block' : 'none';
         stage.querySelector('#snl-stats').classList.toggle('cols-2', mode !== '3p');
         statusEl.textContent = `${pName(0)}'s turn! Roll the dice!`;
@@ -644,7 +644,7 @@
               app.confetti.burst(85);
               statusEl.textContent = `👑 ${pName(turn)} reached 100 and WON!`;
               timers.push(setTimeout(() => {
-                app.openVictoryModal('👑', `${pName(turn)} Wins!`, 'First baby to reach tile 100! 🎉', 0, resetGame);
+                app.openVictoryModal('👑', `${pName(turn)} Wins!`, 'First player to conquer tile 100! 🔥', 0, resetGame);
               }, 450));
               return;
             }

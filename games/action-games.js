@@ -7,14 +7,14 @@
   window.ArcadeGames = window.ArcadeGames || {};
 
   // ==========================================================================
-  // #12 CANDY SNAKE
+  // #12 NEON CYBER SNAKE
   // ==========================================================================
   window.ArcadeGames.snake = {
-    title: '🐛 Candy Snake',
+    title: '🐍 Neon Cyber Snake',
     rules: [
-      'Guide your cute pastel caterpillar using <strong>Arrow Keys</strong>, <strong>Swipe</strong>, or the <strong>D-Pad</strong>.',
-      'Eat 🍓 Strawberries (+1) and 🧁 Golden Cupcakes (+3) to grow!',
-      'Don\'t bump into the garden walls or your own colorful tail!'
+      'Steer your neon cyber serpent using <strong>Arrow Keys / WASD</strong>, <strong>Swipe</strong>, or the <strong>D-Pad</strong>.',
+      'Devour ⚡ Power Bolts (+1) and 💎 Cyber Gems (+3) to grow!',
+      'Don\'t crash into the arena walls or your own glowing tail!'
     ],
     mount(stage, app) {
       const GRID = 16;
@@ -26,11 +26,11 @@
       stage.innerHTML = `
         <div class="dyn-card">
           <div class="dyn-stats-row cols-2">
-            <div class="dyn-stat-box"><div class="dyn-stat-lbl">🍓 Score</div><div class="dyn-stat-val" id="snk-score">0</div></div>
+            <div class="dyn-stat-box"><div class="dyn-stat-lbl">⚡ Score</div><div class="dyn-stat-val" id="snk-score">0</div></div>
             <div class="dyn-stat-box"><div class="dyn-stat-lbl">🏆 Best</div><div class="dyn-stat-val" id="snk-best">${best}</div></div>
           </div>
         </div>
-        <div class="turn-banner"><span class="status-avatar">🐛</span><span class="status-text" id="snk-status">Press any arrow / D-Pad to start crawling!</span></div>
+        <div class="turn-banner"><span class="status-avatar">🐍</span><span class="status-text" id="snk-status">Press any arrow / D-Pad to launch!</span></div>
         <canvas id="snk-canvas" class="dyn-canvas" width="${SIZE}" height="${SIZE}"></canvas>
         <div class="dpad-controls">
           <div></div><button class="dpad-btn" data-d="up">⬆️</button><div></div>
@@ -61,10 +61,10 @@
       };
 
       const draw = () => {
-        // Pastel checkerboard grass
+        // Dark cyber grid
         for (let y = 0; y < GRID; y++) {
           for (let x = 0; x < GRID; x++) {
-            ctx.fillStyle = (x + y) % 2 === 0 ? '#fff5f8' : '#fdf2ff';
+            ctx.fillStyle = (x + y) % 2 === 0 ? '#090d1a' : '#0f162b';
             ctx.fillRect(x * CELL, y * CELL, CELL, CELL);
           }
         }
@@ -73,14 +73,14 @@
         ctx.font = `${CELL * 0.78}px sans-serif`;
         ctx.textAlign = 'center';
         ctx.textBaseline = 'middle';
-        ctx.fillText(food.bonus ? '🧁' : '🍓', food.x * CELL + CELL / 2, food.y * CELL + CELL / 2 + 1);
+        ctx.fillText(food.bonus ? '💎' : '⚡', food.x * CELL + CELL / 2, food.y * CELL + CELL / 2 + 1);
 
-        // Draw caterpillar body
-        const colors = ['#ff7597', '#fb7185', '#f472b6', '#c084fc', '#60a5fa', '#4ade80'];
+        // Draw neon serpent body
+        const colors = ['#00f5d4', '#38bdf8', '#9b5de5', '#ff2e93', '#ffd60a', '#80ff72'];
         snake.forEach((seg, idx) => {
           const cx = seg.x * CELL + CELL / 2;
           const cy = seg.y * CELL + CELL / 2;
-          ctx.fillStyle = idx === 0 ? '#ff477e' : colors[idx % colors.length];
+          ctx.fillStyle = idx === 0 ? '#ff2e93' : colors[idx % colors.length];
           ctx.beginPath();
           ctx.arc(cx, cy, CELL * (idx === 0 ? 0.46 : 0.41), 0, Math.PI * 2);
           ctx.fill();
@@ -194,14 +194,14 @@
   };
 
   // ==========================================================================
-  // #13 FLAPPY DUCKLING
+  // #13 FLAPPY CYBER DRONE
   // ==========================================================================
   window.ArcadeGames.flappy = {
-    title: '🐥 Flappy Duckling',
+    title: '🛸 Flappy Cyber Drone',
     rules: [
-      'Tap the screen, click, or press <strong>Spacebar / Up Arrow</strong> to flap!',
-      'Guide your baby duckling safely through the gaps between pastel rainbow pipes.',
-      'See how high you can score!'
+      'Tap the screen, click, or press <strong>Spacebar / Up Arrow</strong> to thrust!',
+      'Thread your cyber drone cleanly through the neon laser gates.',
+      'Push your reflex score as high as possible!'
     ],
     mount(stage, app) {
       const W = 340, H = 420;
@@ -211,13 +211,13 @@
       stage.innerHTML = `
         <div class="dyn-card">
           <div class="dyn-stats-row cols-2">
-            <div class="dyn-stat-box"><div class="dyn-stat-lbl">🌈 Score</div><div class="dyn-stat-val" id="fl-score">0</div></div>
+            <div class="dyn-stat-box"><div class="dyn-stat-lbl">⚡ Gates</div><div class="dyn-stat-val" id="fl-score">0</div></div>
             <div class="dyn-stat-box"><div class="dyn-stat-lbl">🏆 Best</div><div class="dyn-stat-val" id="fl-best">${best}</div></div>
           </div>
         </div>
         <canvas id="fl-canvas" class="dyn-canvas rect" width="${W}" height="${H}"></canvas>
         <div class="dyn-btn-row">
-          <button class="dyn-btn primary" id="fl-flap">🐥 Flap!</button>
+          <button class="dyn-btn primary" id="fl-flap">🛸 Thrust!</button>
           <button class="dyn-btn secondary" id="fl-restart">🔄 Reset</button>
         </div>
       `;
@@ -248,17 +248,17 @@
       };
 
       const loop = () => {
-        // Sky gradient
+        // Midnight sky gradient
         const grad = ctx.createLinearGradient(0, 0, 0, H);
-        grad.addColorStop(0, '#bae6fd');
-        grad.addColorStop(1, '#fff0f3');
+        grad.addColorStop(0, '#070913');
+        grad.addColorStop(1, '#1e1b4b');
         ctx.fillStyle = grad;
         ctx.fillRect(0, 0, W, H);
 
-        // Clouds
-        ctx.font = '24px sans-serif';
-        ctx.fillText('☁️', ((frame * 0.4) % (W + 40)) - 20, 65);
-        ctx.fillText('☁️', (((frame * 0.3) + 180) % (W + 40)) - 20, 120);
+        // Stars
+        ctx.font = '18px sans-serif';
+        ctx.fillText('✨', ((frame * 0.4) % (W + 40)) - 20, 65);
+        ctx.fillText('⚡', (((frame * 0.3) + 180) % (W + 40)) - 20, 120);
 
         if (state === 'play') {
           frame++;
@@ -304,10 +304,10 @@
           duck.y = H / 2 + Math.sin(frame * 0.08) * 8;
         }
 
-        // Draw pipes
+        // Draw laser gates
         pipes.forEach(p => {
-          ctx.fillStyle = '#86efac';
-          ctx.strokeStyle = '#ffffff';
+          ctx.fillStyle = '#0f172a';
+          ctx.strokeStyle = '#00f5d4';
           ctx.lineWidth = 3;
           ctx.fillRect(p.x, 0, p.w, p.topH);
           ctx.strokeRect(p.x, -2, p.w, p.topH + 2);
@@ -316,30 +316,30 @@
         });
 
         // Ground strip
-        ctx.fillStyle = '#fbcfe8';
+        ctx.fillStyle = '#ff2e93';
         ctx.fillRect(0, H - 24, W, 24);
 
-        // Draw duckling
+        // Draw drone
         ctx.font = '30px sans-serif';
         ctx.textAlign = 'center';
         ctx.textBaseline = 'middle';
-        ctx.fillText('🐥', duck.x, duck.y);
+        ctx.fillText('🛸', duck.x, duck.y);
 
         if (state === 'ready') {
-          ctx.fillStyle = 'rgba(255,255,255,0.88)';
+          ctx.fillStyle = 'rgba(15,23,42,0.88)';
           ctx.fillRect(45, H / 2 + 38, W - 90, 42);
-          ctx.fillStyle = '#373244';
-          ctx.font = 'bold 16px Fredoka, sans-serif';
-          ctx.fillText('Tap or Spacebar to Fly!', W / 2, H / 2 + 59);
+          ctx.fillStyle = '#00f5d4';
+          ctx.font = 'bold 15px Space Grotesk, sans-serif';
+          ctx.fillText('Tap or Spacebar to Boost!', W / 2, H / 2 + 59);
         } else if (state === 'over') {
-          ctx.fillStyle = 'rgba(255,255,255,0.92)';
+          ctx.fillStyle = 'rgba(15,23,42,0.94)';
           ctx.fillRect(40, H / 2 - 44, W - 80, 88);
-          ctx.fillStyle = '#e11d48';
-          ctx.font = 'bold 20px Fredoka, sans-serif';
-          ctx.fillText(`Oops! Score: ${score}`, W / 2, H / 2 - 12);
-          ctx.fillStyle = '#373244';
-          ctx.font = 'bold 14px Fredoka, sans-serif';
-          ctx.fillText('Tap to Flap Again!', W / 2, H / 2 + 18);
+          ctx.fillStyle = '#ff2e93';
+          ctx.font = 'bold 20px Orbitron, sans-serif';
+          ctx.fillText(`CRASHED! Score: ${score}`, W / 2, H / 2 - 12);
+          ctx.fillStyle = '#f8fafc';
+          ctx.font = 'bold 14px Space Grotesk, sans-serif';
+          ctx.fillText('Tap to Fly Again!', W / 2, H / 2 + 18);
         }
 
         raf = requestAnimationFrame(loop);
@@ -367,21 +367,21 @@
   };
 
   // ==========================================================================
-  // #14 WHAC-A-BUNNY (30s REFLEX RUSH)
+  // #14 WHAC-A-GLITCH (30s REFLEX RUSH)
   // ==========================================================================
   window.ArcadeGames.whac = {
-    title: '🐰 Whac-a-Bunny',
+    title: '👾 Whac-a-Glitch',
     rules: [
-      'You have <strong>30 seconds</strong>! Tap popping critters fast!',
-      '🐰 <strong>Bunny = +1 pt</strong> • 🌟 <strong>Golden Star = +3 pts</strong>',
-      '💣 <strong>Sleepy Bomb = -2 pts</strong> — don\'t tap it!'
+      'You have <strong>30 seconds</strong>! Blast popping glitches fast!',
+      '👾 <strong>Glitch = +1 pt</strong> • 💎 <strong>Diamond = +3 pts</strong>',
+      '💣 <strong>Bomb = -2 pts</strong> — don\'t tap it!'
     ],
     mount(stage, app) {
       let score = 0;
       let best = Number(localStorage.getItem('arcade_whac_best') || 0);
       let timeLeft = 30;
       let activeIdx = -1;
-      let activeType = null; // 'bunny', 'star', 'bomb'
+      let activeType = null;
       let running = false;
       let popTimer = null;
       let secTimer = null;
@@ -394,7 +394,7 @@
             <div class="dyn-stat-box"><div class="dyn-stat-lbl">🏆 Best</div><div class="dyn-stat-val" id="wh-best">${best}</div></div>
           </div>
         </div>
-        <div class="turn-banner"><span class="status-avatar">🐰</span><span class="status-text" id="wh-status">Tap Start Sprint for a 30-second rush!</span></div>
+        <div class="turn-banner"><span class="status-avatar">👾</span><span class="status-text" id="wh-status">Tap Start Sprint for a 30-second rush!</span></div>
         <div class="whac-grid" id="wh-grid">
           ${Array.from({ length: 9 }, (_, i) => `<button class="whac-hole" data-i="${i}"></button>`).join('')}
         </div>
@@ -425,7 +425,7 @@
         activeIdx = Math.floor(Math.random() * 9);
         const r = Math.random();
         activeType = r < 0.65 ? 'bunny' : (r < 0.85 ? 'star' : 'bomb');
-        const icon = activeType === 'bunny' ? '🐰' : (activeType === 'star' ? '🌟' : '💣');
+        const icon = activeType === 'bunny' ? '👾' : (activeType === 'star' ? '💎' : '💣');
         holes[activeIdx].textContent = icon;
         holes[activeIdx].classList.add('has-critter');
 
@@ -453,7 +453,7 @@
         startBtn.disabled = true;
         scoreEl.textContent = '0';
         timeEl.textContent = '30s';
-        statusEl.textContent = 'Tap 🐰 and 🌟 — avoid 💣!';
+        statusEl.textContent = 'Tap 👾 and 💎 — avoid 💣!';
         spawnNext();
 
         secTimer = setInterval(() => {
@@ -560,7 +560,7 @@
         paused = false;
         bricks = buildBricks();
         resetBall(-1);
-        l1.textContent = mode === 'bricks' ? '🧱 Score' : '👶 You';
+        l1.textContent = mode === 'bricks' ? '🧱 Score' : '⚡ You';
         l2.textContent = mode === 'bricks' ? '💖 Lives' : '🤖 Bot';
         updateHud();
       };
@@ -571,7 +571,7 @@
       };
 
       const loop = () => {
-        ctx.fillStyle = '#fff9fc';
+        ctx.fillStyle = '#090d1a';
         ctx.fillRect(0, 0, W, H);
 
         if (!paused) {
@@ -690,12 +690,12 @@
         ctx.fill();
 
         if (paused && (lives <= 0 || bScore >= 5)) {
-          ctx.fillStyle = 'rgba(255,255,255,0.92)';
+          ctx.fillStyle = 'rgba(15,23,42,0.92)';
           ctx.fillRect(45, H / 2 - 36, W - 90, 72);
-          ctx.fillStyle = '#e11d48';
-          ctx.font = 'bold 18px Fredoka, sans-serif';
+          ctx.fillStyle = '#ff2e93';
+          ctx.font = 'bold 17px Orbitron, sans-serif';
           ctx.textAlign = 'center';
-          ctx.fillText(mode === 'bricks' ? `Game Over! Score: ${pScore}` : '🤖 Bot Won! Try Again!', W / 2, H / 2 + 5);
+          ctx.fillText(mode === 'bricks' ? `GAME OVER! Score: ${pScore}` : '🤖 Bot Won! Rematch!', W / 2, H / 2 + 5);
         }
 
         raf = requestAnimationFrame(loop);

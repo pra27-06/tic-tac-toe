@@ -10,16 +10,16 @@
   // #07 2048 CUTE MERGE
   // ==========================================================================
   window.ArcadeGames.game2048 = {
-    title: '👑 2048 Cute Merge',
+    title: '👑 2048 Cyber Core',
     rules: [
-      'Use <strong>Arrow Keys</strong>, <strong>Swipe</strong> on the grid, or tap the <strong>D-Pad buttons</strong> below.',
-      'Matching baby items slide together and merge into a higher item (2 ➔ 4 ➔ 8 ... ➔ 2048 Crown!).',
-      'Keep merging without filling the 4×4 board!'
+      'Use <strong>Arrow Keys / WASD</strong>, <strong>Swipe</strong> on the grid, or tap the <strong>D-Pad buttons</strong> below.',
+      'Matching energy cores fuse together (2 ➔ 4 ➔ 8 ... ➔ 2048 Apex Crown!).',
+      'Keep fusing without locking the 4×4 matrix!'
     ],
     mount(stage, app) {
       const ICONS = {
-        2: '🍼', 4: '🧦', 8: '🐥', 16: '🐰', 32: '🐱',
-        64: '🧸', 128: '🎀', 256: '🌸', 512: '🎈', 1024: '💎', 2048: '👑'
+        2: '⚡', 4: '🔋', 8: '🔥', 16: '🛸', 32: '👾',
+        64: '🚀', 128: '💠', 256: '💎', 512: '🌀', 1024: '⚔️', 2048: '👑'
       };
       let grid = Array.from({ length: 4 }, () => Array(4).fill(0));
       let score = 0;
@@ -448,31 +448,31 @@
   };
 
   // ==========================================================================
-  // #09 SAVE THE BALLOONS (HANGMAN - 1P & 2P)
+  // #09 SHIELD BREACH (HANGMAN - 1P & 2P)
   // ==========================================================================
   window.ArcadeGames.balloons = {
-    title: '🎈 Save the Balloons',
+    title: '🛡️ Shield Breach',
     rules: [
-      'Guess the hidden word letter-by-letter.',
-      'You start with <strong>6 pastel balloons</strong> keeping Teddy floating!',
-      'Every wrong letter pops 1 balloon. Guess the word before all 6 pop!'
+      'Decode the hidden password letter-by-letter.',
+      'You start with <strong>6 cyber shields</strong> protecting the satellite!',
+      'Every wrong letter overloads 1 shield. Crack the code before all 6 blow up!'
     ],
     mount(stage, app) {
       const BANK = [
-        { word: 'TEDDYBEAR', hint: '🧸 Soft plush toy' },
-        { word: 'BUTTERFLY', hint: '🦋 Colorful garden wings' },
-        { word: 'RAINBOW', hint: '🌈 7 colors in the sky' },
-        { word: 'STRAWBERRY', hint: '🍓 Sweet red berry' },
-        { word: 'CHOCOLATE', hint: '🍫 Sweet brown treat' },
-        { word: 'PINEAPPLE', hint: '🍍 Spiky tropical fruit' },
-        { word: 'ELEPHANT', hint: '🐘 Big animal with trunk' },
-        { word: 'SUNFLOWER', hint: '🌻 Tall yellow flower' },
-        { word: 'SPACESHIP', hint: '🚀 Flies to the stars' },
-        { word: 'CUPCAKE', hint: '🧁 Mini frosted cake' },
-        { word: 'KANGAROO', hint: '🦘 Jumps with a pouch' },
-        { word: 'WATERMELON', hint: '🍉 Juicy summer slice' },
-        { word: 'PENGUIN', hint: '🐧 Cute tuxedo bird' },
-        { word: 'FIREWORKS', hint: '🎆 Sparkles in night sky' }
+        { word: 'CYBERPUNK', hint: '🌆 Neon future genre' },
+        { word: 'QUANTUM', hint: '🌀 Subatomic physics' },
+        { word: 'ALGORITHM', hint: '💻 Step-by-step code logic' },
+        { word: 'STARSHIP', hint: '🚀 Deep space cruiser' },
+        { word: 'FIREWALL', hint: '🛡️ Network security barrier' },
+        { word: 'METAVERSE', hint: '🕶️ Virtual reality world' },
+        { word: 'SATELLITE', hint: '🛰️ Orbiting relay craft' },
+        { word: 'HOLOGRAM', hint: '✨ 3D laser projection' },
+        { word: 'HYPERDRIVE', hint: '⚡ Faster-than-light engine' },
+        { word: 'BLACKHOLE', hint: '🕳️ Ultimate gravity trap' },
+        { word: 'MAINFRAME', hint: '🖥️ Core server cluster' },
+        { word: 'SYNTHWAVE', hint: '🎧 80s neon electronic vibe' },
+        { word: 'NITROGEN', hint: '🧪 78% of Earth atmosphere' },
+        { word: 'VALKYRIE', hint: '⚔️ Mythic battle maiden' }
       ];
 
       let mode = '1p';
@@ -514,8 +514,8 @@
 
       const render = () => {
         const left = MAX_ERR - mistakes;
-        const balloons = Array.from({ length: MAX_ERR }, (_, i) => (i < left ? '🎈' : '💨')).join('');
-        artEl.innerHTML = `<span>🧸</span> <span>${balloons}</span>`;
+        const shields = Array.from({ length: MAX_ERR }, (_, i) => (i < left ? '🛡️' : '💥')).join('');
+        artEl.innerHTML = `<span>🛰️</span> <span>${shields}</span>`;
         hintEl.textContent = hint ? `Hint: ${hint}` : '';
 
         slotsEl.innerHTML = '';
@@ -556,7 +556,7 @@
         guessed = new Set();
         mistakes = 0;
         gameOver = false;
-        statusEl.textContent = `Save Teddy's ${MAX_ERR} balloons! Pick a letter!`;
+        statusEl.textContent = `Protect ${MAX_ERR} cyber shields! Pick a letter!`;
         render();
       };
 
@@ -570,8 +570,8 @@
             gameOver = true;
             app.sound.playWin();
             app.confetti.burst(75);
-            statusEl.textContent = `🎉 You saved Teddy with ${MAX_ERR - mistakes} balloons left!`;
-            setTimeout(() => app.openVictoryModal('🎈', 'Balloons Saved!', `You solved "${target}"! 🎉`, 0, () => {
+            statusEl.textContent = `🔥 Breached! Solved with ${MAX_ERR - mistakes} shields intact!`;
+            setTimeout(() => app.openVictoryModal('🛡️', 'Code Cracked!', `Decoded "${target}"! 🔥`, 0, () => {
               if (mode === '1p') startRound();
             }), 350);
           } else {
@@ -582,7 +582,7 @@
           app.sound.playDraw();
           if (mistakes >= MAX_ERR) {
             gameOver = true;
-            statusEl.textContent = `💨 All balloons popped! The word was ${target}!`;
+            statusEl.textContent = `💥 All shields overloaded! Password was ${target}!`;
           } else {
             statusEl.textContent = `💨 Oops, "${ch}" popped a balloon! ${MAX_ERR - mistakes} left!`;
           }
@@ -640,13 +640,13 @@
   };
 
   // ==========================================================================
-  // #10 GARDEN MINESWEEPER (SLEEPING BEES)
+  // #10 CYBER MINESWEEPER
   // ==========================================================================
   window.ArcadeGames.minesweeper = {
-    title: '🌷 Garden Minesweeper',
+    title: '💣 Cyber Minesweeper',
     rules: [
-      'Tap green patches to plant safe flowers. Numbers show how many <strong>🐝 Sleeping Bees</strong> touch that square!',
-      'Switch between <strong>🌷 Dig</strong> and <strong>🚩 Flag</strong> (or right-click on desktop) to mark hidden bees!',
+      'Tap dark tiles to scan safe sectors. Numbers tell how many <strong>💣 Plasma Mines</strong> touch that cell!',
+      'Switch between <strong>🔍 Scan</strong> and <strong>🚩 Flag</strong> (or right-click on desktop) to mark hidden mines!',
       'Your very first tap is always guaranteed safe!'
     ],
     mount(stage, app) {
@@ -659,19 +659,19 @@
       stage.innerHTML = `
         <div class="dyn-card">
           <div class="dyn-pill-tabs">
-            <button class="dyn-pill-tab active" data-sz="8" data-m="9">🌸 Easy (8×8)</button>
-            <button class="dyn-pill-tab" data-sz="9" data-m="14">⚡ Medium (9×9)</button>
+            <button class="dyn-pill-tab active" data-sz="8" data-m="9">⚡ Easy (8×8)</button>
+            <button class="dyn-pill-tab" data-sz="9" data-m="14">🔥 Hard (9×9)</button>
           </div>
           <div class="dyn-stats-row cols-2">
-            <div class="dyn-stat-box"><div class="dyn-stat-lbl">🐝 Bees Left</div><div class="dyn-stat-val" id="ms-left">9</div></div>
-            <div class="dyn-stat-box"><div class="dyn-stat-lbl">Mode</div><div class="dyn-stat-val" id="ms-mode-lbl" style="font-size:1rem;">🌷 Dig</div></div>
+            <div class="dyn-stat-box"><div class="dyn-stat-lbl">💣 Mines Left</div><div class="dyn-stat-val" id="ms-left">9</div></div>
+            <div class="dyn-stat-box"><div class="dyn-stat-lbl">Mode</div><div class="dyn-stat-val" id="ms-mode-lbl" style="font-size:1rem;">🔍 Scan</div></div>
           </div>
         </div>
-        <div class="turn-banner"><span class="status-avatar">🌷</span><span class="status-text" id="ms-status">Tap any patch to start digging!</span></div>
+        <div class="turn-banner"><span class="status-avatar">💣</span><span class="status-text" id="ms-status">Tap any tile to begin scanning!</span></div>
         <div class="mine-grid" id="ms-grid"></div>
         <div class="dyn-btn-row">
           <button class="dyn-btn secondary" id="ms-flag-toggle">🚩 Switch to Flag Mode</button>
-          <button class="dyn-btn primary" id="ms-restart">🔄 New Garden</button>
+          <button class="dyn-btn primary" id="ms-restart">🔄 New Sector</button>
         </div>
       `;
 
@@ -755,13 +755,13 @@
               btn.classList.add('revealed');
               if (cell.mine) {
                 btn.classList.add('boom');
-                btn.textContent = '🐝';
+                btn.textContent = '💣';
               } else if (cell.adj > 0) {
                 btn.textContent = cell.adj;
                 btn.style.color = numColors[cell.adj];
               } else {
-                btn.textContent = '🌸';
-                btn.style.fontSize = '0.75rem';
+                btn.textContent = '💎';
+                btn.style.fontSize = '0.7rem';
               }
             } else if (cell.flag) {
               btn.textContent = '🚩';
@@ -799,7 +799,7 @@
           gameOver = true;
           for (let i = 0; i < size; i++) for (let j = 0; j < size; j++) if (board[i][j].mine) board[i][j].rev = true;
           app.sound.playDraw();
-          statusEl.textContent = '🐝 Bzz! You woke up a sleeping bee!';
+          statusEl.textContent = '💥 BOOM! Hit a plasma mine!';
           render();
           return;
         }
@@ -810,20 +810,20 @@
           gameOver = true;
           app.sound.playWin();
           app.confetti.burst(80);
-          statusEl.textContent = '🌷 All flowers bloomed safely! You WON!';
+          statusEl.textContent = '💎 Sector cleared! Zero detonations!';
           render();
-          setTimeout(() => app.openVictoryModal('🌷', 'Garden Clear!', 'Every safe flower uncovered without waking a bee! 🎉', 0, initBoard), 350);
+          setTimeout(() => app.openVictoryModal('💣', 'Sector Cleared!', 'Swept every mine safely! 🔥', 0, initBoard), 350);
           return;
         }
-        statusEl.textContent = 'Keep digging safely!';
+        statusEl.textContent = 'Sector safe — keep scanning!';
         render();
       };
 
       flagBtn.addEventListener('click', () => {
         flagMode = !flagMode;
         app.sound.playClick();
-        modeLbl.textContent = flagMode ? '🚩 Flag' : '🌷 Dig';
-        flagBtn.textContent = flagMode ? '🌷 Switch to Dig Mode' : '🚩 Switch to Flag Mode';
+        modeLbl.textContent = flagMode ? '🚩 Flag' : '🔍 Scan';
+        flagBtn.textContent = flagMode ? '🔍 Switch to Scan Mode' : '🚩 Switch to Flag Mode';
       });
 
       stage.querySelectorAll('.dyn-pill-tab').forEach(tab => {
