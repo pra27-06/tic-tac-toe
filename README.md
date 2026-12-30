@@ -1,4 +1,4 @@
-# ⚡ NEXUS 20 // CYBER ARCADE VAULT 🔥
+# ⚡ GAMINZO // CYBER ARCADE VAULT 🔥
 
 A bold **20-Game Cyber-Neon Arcade Vault** built for college students and gamers — featuring **Zero Kata (Tic-Tac-Toe)**, **5 Crazy Unique Originals**, multiplayer party games (1P, 2P & 3P), brain puzzles, and classic arcade action. Zero frameworks, zero build steps — 100% pure HTML5, CSS3, Canvas, SVG, and Vanilla JavaScript.
 
