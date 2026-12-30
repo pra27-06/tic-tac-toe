@@ -2,18 +2,21 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
-  <meta http-equiv="Pragma" content="no-cache" />
-  <meta http-equiv="Expires" content="0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <title>⚡ GAMINZO // 20-Game Cyber Arcade Vault | Zero Kata &amp; 19 Games</title>
   <meta name="description" content="A bold 20-game Cyber Neon Arcade Vault for college friends &amp; gamers — featuring Zero Kata (Tic-Tac-Toe), 5 Unique Originals, Multiplayer Party Duels, Puzzles, and Classic Arcade!" />
   <meta name="theme-color" content="#070913" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="GAMINZO" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <link rel="manifest" href="manifest.webmanifest" />
   <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="style.css?v=gaminzo-v1" />
+  <link rel="stylesheet" href="style.css?v=gaminzo-v2" />
 </head>
 <body>
   <!-- Ambient Floating Neon Icons -->
@@ -54,6 +57,9 @@
       </div>
 
       <div class="nav-actions">
+        <button id="global-install-btn" class="install-app-btn" title="Install GAMINZO App" aria-label="Install GAMINZO App">
+          <span>📲 Install App</span>
+        </button>
         <button id="global-sound-btn" class="icon-circle-btn" title="Toggle Sound" aria-label="Toggle Sound">
           <span id="sound-icon">🔊</span>
         </button>
@@ -962,10 +968,10 @@
     </div>
   </div>
 
-  <script defer src="games/board-games.js?v=gaminzo-v1"></script>
-  <script defer src="games/puzzle-games.js?v=gaminzo-v1"></script>
-  <script defer src="games/action-games.js?v=gaminzo-v1"></script>
-  <script defer src="games/unique-games.js?v=gaminzo-v1"></script>
-  <script defer src="script.js?v=gaminzo-v1"></script>
+  <script defer src="games/board-games.js?v=gaminzo-v2"></script>
+  <script defer src="games/puzzle-games.js?v=gaminzo-v2"></script>
+  <script defer src="games/action-games.js?v=gaminzo-v2"></script>
+  <script defer src="games/unique-games.js?v=gaminzo-v2"></script>
+  <script defer src="script.js?v=gaminzo-v2"></script>
 </body>
 </html>

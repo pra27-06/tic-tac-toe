@@ -1574,3 +1574,39 @@ body::before {
   .wordle-cell { width: 42px; height: 42px; }
   .mine-cell { width: 31px; height: 31px; font-size: 0.85rem; }
 }
+
+/* PWA Install App Button */
+.install-app-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 6px 12px;
+  border-radius: var(--radius-pill);
+  border: 1.5px solid rgba(0, 245, 212, 0.45);
+  background: linear-gradient(135deg, rgba(0, 245, 212, 0.16), rgba(59, 130, 246, 0.22));
+  color: var(--neon-cyan);
+  font-family: inherit;
+  font-size: 0.76rem;
+  font-weight: 800;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all 0.2s var(--transition-bounce);
+}
+
+.install-app-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 0 16px rgba(0, 245, 212, 0.4);
+}
+
+.install-app-btn.hidden {
+  display: none;
+}
+
+@media (max-width: 680px) {
+  .install-app-btn span {
+    font-size: 0.7rem;
+  }
+  .install-app-btn {
+    padding: 5px 9px;
+  }
+}

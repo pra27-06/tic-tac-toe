@@ -392,6 +392,7 @@
         navHomeBtn: document.getElementById('nav-home-btn'),
         globalSoundBtn: document.getElementById('global-sound-btn'),
         soundIcon: document.getElementById('sound-icon'),
+        globalInstallBtn: document.getElementById('global-install-btn'),
         globalHelpBtn: document.getElementById('global-help-btn'),
         playButtons: document.querySelectorAll('[data-open]'),
         dynButtons: document.querySelectorAll('[data-game]'),
@@ -547,6 +548,64 @@
       this.initMemory();
       if (this.dom.appWrapper) {
         this.dom.appWrapper.classList.add('hub-wide');
+      }
+      this.initPwa();
+      this.handleDeepLink();
+    }
+
+    initPwa() {
+      this.deferredInstallPrompt = null;
+      const isStandalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
+
+      if (isStandalone && this.dom.globalInstallBtn) {
+        this.dom.globalInstallBtn.classList.add('hidden');
+      }
+
+      window.addEventListener('beforeinstallprompt', (e) => {
+        e.preventDefault();
+        this.deferredInstallPrompt = e;
+        if (this.dom.globalInstallBtn) {
+          this.dom.globalInstallBtn.classList.remove('hidden');
+        }
+      });
+
+      window.addEventListener('appinstalled', () => {
+        this.deferredInstallPrompt = null;
+        if (this.dom.globalInstallBtn) {
+          this.dom.globalInstallBtn.classList.add('hidden');
+        }
+      });
+
+      if (this.dom.globalInstallBtn) {
+        this.dom.globalInstallBtn.addEventListener('click', async () => {
+          this.sound.playClick();
+          if (this.deferredInstallPrompt) {
+            this.deferredInstallPrompt.prompt();
+            await this.deferredInstallPrompt.userChoice;
+            this.deferredInstallPrompt = null;
+          } else {
+            this.openGameRulesModal('📲 Install GAMINZO App', [
+              '<strong>Android (Chrome):</strong> Tap the <strong>⋮ menu</strong> at top-right ➔ tap <strong>Install App</strong> or <strong>Add to Home Screen</strong>.',
+              '<strong>iPhone / iPad (Safari):</strong> Tap the <strong>Share (⬆️)</strong> icon ➔ scroll down and tap <strong>Add to Home Screen</strong>.',
+              '<strong>Windows / Mac (Chrome / Edge):</strong> Click the <strong>Install (⊕)</strong> icon in the address bar or Browser Menu ➔ <strong>Install GAMINZO</strong>. Plays 100% offline!'
+            ]);
+          }
+        });
+      }
+
+      if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1')) {
+        navigator.serviceWorker.register('./sw.js').catch(() => {});
+      }
+    }
+
+    handleDeepLink() {
+      const params = new URLSearchParams(window.location.search);
+      const gameKey = params.get('game');
+      const viewKey = params.get('view');
+      if (gameKey && window.ArcadeGames && window.ArcadeGames[gameKey]) {
+        this.launchDynamicGame(gameKey);
+      } else if (viewKey && document.getElementById(viewKey)) {
+        this.switchView(viewKey);
       }
     }
 

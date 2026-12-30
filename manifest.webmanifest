@@ -1,0 +1,56 @@
+{
+  "id": "/",
+  "name": "GAMINZO — 20-Game Cyber Arcade Vault",
+  "short_name": "GAMINZO",
+  "description": "Play 20+ Cyber-Neon games offline or with friends: Zero Kata, Quantum Zero Kata, Mind-Reader Bluff, Stroop Chaos, Mirror Maze, Crash Multiplier, and more!",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#070913",
+  "theme_color": "#070913",
+  "categories": ["games", "entertainment"],
+  "icons": [
+    {
+      "src": "./icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icons/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Zero Kata (Tic-Tac-Toe)",
+      "short_name": "Zero Kata",
+      "description": "Play 1P vs AI or 2P Zero Kata",
+      "url": "./?view=view-zerokata",
+      "icons": [{ "src": "./icons/icon-192.png", "sizes": "192x192" }]
+    },
+    {
+      "name": "Quantum Zero Kata",
+      "short_name": "Quantum Kata",
+      "description": "3-piece vanishing Tic-Tac-Toe",
+      "url": "./?game=quantumzk",
+      "icons": [{ "src": "./icons/icon-192.png", "sizes": "192x192" }]
+    },
+    {
+      "name": "Crash Multiplier",
+      "short_name": "Crash",
+      "description": "1P/2P/3P real-time cash-out duel",
+      "url": "./?game=crashmult",
+      "icons": [{ "src": "./icons/icon-192.png", "sizes": "192x192" }]
+    }
+  ]
+}
