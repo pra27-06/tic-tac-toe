@@ -6,22 +6,22 @@
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
   <meta http-equiv="Pragma" content="no-cache" />
   <meta http-equiv="Expires" content="0" />
-  <title>🎮 Kawaii Arcade 🎀 | Zero Kata &amp; Stone Paper Scissor</title>
-  <meta name="description" content="A cute game arcade app featuring Zero Kata and Stone Paper Scissors with 1-Player vs Machine, 2-Player, and 3-Player modes!" />
+  <title>🎮 Kawaii 15-Game Arcade 🎀 | Zero Kata &amp; 14 Fun Games</title>
+  <meta name="description" content="A cute 15-game pastel arcade featuring Zero Kata (Tic-Tac-Toe), Connect 4, Dots &amp; Boxes, Snakes &amp; Ladders, 2048, Word Guess, Snake, Flappy Duckling, and more!" />
   <meta name="theme-color" content="#ffd1dc" />
   <link rel="icon" type="image/svg+xml" href="favicon.svg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="style.css?v=arcade-hub-v4" />
+  <link rel="stylesheet" href="style.css?v=arcade15-v1" />
 </head>
 <body>
   <!-- Ambient Floating Background Decorations -->
   <div class="bg-decorations" aria-hidden="true">
     <span class="bubble b1">👶</span>
-    <span class="bubble b2">🪨</span>
-    <span class="bubble b3">📄</span>
-    <span class="bubble b4">✂️</span>
+    <span class="bubble b2">🎮</span>
+    <span class="bubble b3">🌸</span>
+    <span class="bubble b4">🎲</span>
     <span class="bubble b5">🍼</span>
     <span class="bubble b6">💖</span>
     <span class="bubble b7">🧸</span>
@@ -33,17 +33,17 @@
   <!-- Fullscreen Confetti Canvas -->
   <canvas id="confetti-canvas" aria-hidden="true"></canvas>
 
-  <div class="app-wrapper">
+  <div class="app-wrapper" id="app-wrapper">
     <!-- Top Global Navigation Bar -->
     <nav class="global-navbar" aria-label="Arcade Navigation">
-      <button id="nav-home-btn" class="nav-brand-btn" title="Back to Games Hub">
+      <button id="nav-home-btn" class="nav-brand-btn" title="Back to 15-Game Hub">
         <span class="nav-logo">🎮</span>
-        <span class="nav-brand-text">Kawaii Arcade</span>
+        <span class="nav-brand-text">Kawaii 15 Arcade</span>
       </button>
 
       <div class="nav-links">
         <button id="tab-hub-btn" class="nav-tab-btn active" data-target="view-hub">
-          <span>🏠 Hub</span>
+          <span>🏠 15 Games</span>
         </button>
         <button id="tab-zk-btn" class="nav-tab-btn" data-target="view-zerokata">
           <span>🌸 Zero Kata</span>
@@ -57,116 +57,424 @@
         <button id="global-sound-btn" class="icon-circle-btn" title="Toggle Sound" aria-label="Toggle Sound">
           <span id="sound-icon">🔊</span>
         </button>
-        <button id="global-help-btn" class="icon-circle-btn" title="Game Rules &amp; Info" aria-label="Rules and Info">
+        <button id="global-help-btn" class="icon-circle-btn" title="Arcade Guide" aria-label="Arcade Guide">
           <span>❔</span>
         </button>
       </div>
     </nav>
 
     <!-- ====================================================================
-         VIEW 1: GAMES HUB (MENU SCREEN)
+         VIEW 1: 15-GAME INTRO / LAUNCHER HUB
          ==================================================================== -->
     <main id="view-hub" class="view-panel active">
       <header class="hub-hero">
-        <div class="hero-badge">✨ WELCOME TO THE ARCADE ✨</div>
-        <h1 class="hub-title">Pick a Game &amp; Play!</h1>
-        <p class="hub-subtitle">Choose from sweet Zero Kata, Stone Paper Scissors, and more!</p>
+        <div class="hero-badge">✨ 15 GAMES IN ONE CUTE APP ✨</div>
+        <h1 class="hub-title">Pick Any Game &amp; Play!</h1>
+        <p class="hub-subtitle">15 hand-crafted pastel games — play solo vs smart bots, 2-player duels, or 3-player party battles!</p>
       </header>
 
-      <section class="games-grid" aria-label="Available Games">
-        <!-- Game Card 1: Zero Kata -->
-        <article class="game-card">
+      <!-- Filter Bar & Search -->
+      <section class="hub-toolbar" aria-label="Filter Games">
+        <div class="filter-pills" id="hub-filter-pills">
+          <button class="filter-pill active" data-filter="all">🎮 All 15 Games</button>
+          <button class="filter-pill" data-filter="board">🎲 Board &amp; Party</button>
+          <button class="filter-pill" data-filter="puzzle">🧩 Brain &amp; Puzzle</button>
+          <button class="filter-pill" data-filter="action">⚡ Fast Action</button>
+        </div>
+        <div class="hub-search-box">
+          <span class="search-icon">🔍</span>
+          <input type="search" id="hub-search-input" placeholder="Search any of the 15 games..." aria-label="Search games" />
+        </div>
+      </section>
+
+      <!-- Main 15-Game Grid -->
+      <section class="hub-grid-15" id="hub-games-grid" aria-label="15 Arcade Games">
+        <!-- #01 Zero Kata (Tic-Tac-Toe) -->
+        <article class="game-card" data-category="board" data-search="zero kata tic tac toe x o bot 2p">
           <div class="card-art zk-art">
-            <span class="art-badge">👶 1P &bull; 2P</span>
+            <span class="game-num-badge">#01</span>
+            <span class="art-badge">🤖 1P • 👥 2P</span>
             <div class="art-icons">
               <span class="art-icon float-icon">🌸</span>
               <span class="art-icon bounce-icon">✖️</span>
               <span class="art-icon pulse-icon">⭕</span>
-              <span class="art-icon float-icon">🍼</span>
             </div>
           </div>
           <div class="card-content">
             <div class="card-header">
-              <h2 class="card-title">Zero Kata</h2>
-              <span class="card-tag tag-pink">Cute Baby Edition</span>
+              <h2 class="card-title">Zero Kata (Tic-Tac-Toe)</h2>
+              <span class="card-tag tag-pink">Classic</span>
             </div>
-            <p class="card-desc">The beloved 3×3 strategy duel with adorable smiling babies, pacifiers, 4 color themes, and smart AI bot!</p>
-            <div class="card-meta">
-              <span>🤖 vs Baby Bot (3 Levels)</span>
-              <span>👥 2 Players (Pass &amp; Play)</span>
-            </div>
+            <p class="card-desc">3×3 cute baby strategy duel with 4 pastel themes, undo, and unbeatable Minimax Baby Bot!</p>
             <button class="play-btn zk-play-btn" data-open="view-zerokata">
               <span>Play Zero Kata 🌸</span>
             </button>
           </div>
         </article>
 
-        <!-- Game Card 2: Stone Paper Scissor -->
-        <article class="game-card featured">
-          <div class="card-art rps-art">
-            <span class="art-badge highlight">🔥 1P &bull; 2P &bull; 3P MODE!</span>
+        <!-- #02 Connect 4 -->
+        <article class="game-card" data-category="board" data-search="connect 4 four in a row drop token bot 2p">
+          <div class="card-art art-c4">
+            <span class="game-num-badge">#02</span>
+            <span class="art-badge">🤖 1P • 👥 2P</span>
             <div class="art-icons">
-              <span class="art-icon float-icon">🪨</span>
-              <span class="art-icon bounce-icon">📄</span>
-              <span class="art-icon pulse-icon">✂️</span>
-              <span class="art-icon float-icon">✨</span>
+              <span class="art-icon bounce-icon">🔴</span>
+              <span class="art-icon pulse-icon">🔵</span>
+              <span class="art-icon float-icon">4️⃣</span>
             </div>
           </div>
           <div class="card-content">
             <div class="card-header">
-              <h2 class="card-title">Stone Paper Scissor</h2>
-              <span class="card-tag tag-cyan">1P, 2P &amp; 3P Battle</span>
+              <h2 class="card-title">Connect 4 Drop</h2>
+              <span class="card-tag tag-cyan">Strategy</span>
             </div>
-            <p class="card-desc">Throw Rock, Paper, or Scissors! Play vs Machine, duel a friend, or jump into an epic 3-player battle royale!</p>
-            <div class="card-meta">
-              <span>🤖 vs Machine</span>
-              <span>👥 2 Players</span>
-              <span>🌟 3 Players Mode</span>
-            </div>
-            <button class="play-btn rps-play-btn" data-open="view-rps">
-              <span>Play Stone Paper Scissor ✂️</span>
+            <p class="card-desc">Drop pastel tokens into the 7×6 board and line up 4 in a row before your opponent!</p>
+            <button class="play-btn btn-c4" data-game="connect4">
+              <span>Play Connect 4 🔴</span>
             </button>
           </div>
         </article>
 
-        <!-- Game Card 3: Memory Cards Bonus -->
-        <article class="game-card">
-          <div class="card-art memo-art">
-            <span class="art-badge">🧸 BONUS MINI-GAME</span>
+        <!-- #03 Dots & Boxes -->
+        <article class="game-card" data-category="board" data-search="dots and boxes line square grid 2p 3p bot">
+          <div class="card-art art-dots">
+            <span class="game-num-badge">#03</span>
+            <span class="art-badge">🤖 1P • 👥 2P • 🌟 3P</span>
             <div class="art-icons">
-              <span class="art-icon float-icon">🧸</span>
-              <span class="art-icon bounce-icon">🐥</span>
-              <span class="art-icon pulse-icon">🐰</span>
-              <span class="art-icon float-icon">🐱</span>
+              <span class="art-icon float-icon">⭐</span>
+              <span class="art-icon bounce-icon">🟦</span>
+              <span class="art-icon pulse-icon">🩷</span>
             </div>
           </div>
           <div class="card-content">
             <div class="card-header">
-              <h2 class="card-title">Baby Memory Cards</h2>
-              <span class="card-tag tag-yellow">Brain Relax</span>
+              <h2 class="card-title">Dots &amp; Boxes</h2>
+              <span class="card-tag tag-purple">2P / 3P</span>
             </div>
-            <p class="card-desc">Flip and match sweet baby animals (Teddy, Duckling, Kitty, and Bunny) to test your cute memory!</p>
-            <div class="card-meta">
-              <span>🎴 4x4 Grid Matching</span>
-              <span>⏱️ Track Moves &amp; Time</span>
+            <p class="card-desc">Connect glowing stars with lines to claim squares and earn bonus turns. Play 1P, 2P, or 3P!</p>
+            <button class="play-btn btn-dots" data-game="dots">
+              <span>Play Dots &amp; Boxes ⭐</span>
+            </button>
+          </div>
+        </article>
+
+        <!-- #04 Snakes & Ladders -->
+        <article class="game-card" data-category="board" data-search="snakes and ladders dice board race 2p 3p bot">
+          <div class="card-art art-snl">
+            <span class="game-num-badge">#04</span>
+            <span class="art-badge">🤖 1P • 👥 2P • 🌟 3P</span>
+            <div class="art-icons">
+              <span class="art-icon bounce-icon">🎲</span>
+              <span class="art-icon float-icon">🪜</span>
+              <span class="art-icon pulse-icon">🐍</span>
             </div>
-            <button class="play-btn memo-play-btn" data-open="view-memo">
-              <span>Play Memory Cards 🃏</span>
+          </div>
+          <div class="card-content">
+            <div class="card-header">
+              <h2 class="card-title">Snakes &amp; Ladders</h2>
+              <span class="card-tag tag-mint">Board Race</span>
+            </div>
+            <p class="card-desc">Roll the dice, climb rainbow ladders, dodge sleepy snakes, and race to tile 100!</p>
+            <button class="play-btn btn-snl" data-game="snakesladders">
+              <span>Play Snakes &amp; Ladders 🎲</span>
+            </button>
+          </div>
+        </article>
+
+        <!-- #05 Hand Cricket -->
+        <article class="game-card" data-category="board" data-search="hand cricket odd even finger duel 1-6 bot 2p">
+          <div class="card-art art-cricket">
+            <span class="game-num-badge">#05</span>
+            <span class="art-badge">🤖 1P • 👥 2P</span>
+            <div class="art-icons">
+              <span class="art-icon bounce-icon">🏏</span>
+              <span class="art-icon pulse-icon">🖐️</span>
+              <span class="art-icon float-icon">🏆</span>
+            </div>
+          </div>
+          <div class="card-content">
+            <div class="card-header">
+              <h2 class="card-title">Hand Cricket Duel</h2>
+              <span class="card-tag tag-peach">1-6 Fingers</span>
+            </div>
+            <p class="card-desc">Pick 1 to 6 fingers! Score runs while batting, or match the batter's number to bowl them OUT!</p>
+            <button class="play-btn btn-cricket" data-game="handcricket">
+              <span>Play Hand Cricket 🏏</span>
+            </button>
+          </div>
+        </article>
+
+        <!-- #06 Fastest Tap Duel -->
+        <article class="game-card" data-category="board" data-search="fastest tap duel reaction speed party 1p 2p 3p">
+          <div class="card-art art-tap">
+            <span class="game-num-badge">#06</span>
+            <span class="art-badge highlight">⚡ 1P • 2P • 3P PARTY</span>
+            <div class="art-icons">
+              <span class="art-icon pulse-icon">⚡</span>
+              <span class="art-icon bounce-icon">👆</span>
+              <span class="art-icon float-icon">🏁</span>
+            </div>
+          </div>
+          <div class="card-content">
+            <div class="card-header">
+              <h2 class="card-title">Fastest Tap Duel</h2>
+              <span class="card-tag tag-yellow">Reflex Party</span>
+            </div>
+            <p class="card-desc">Wait for GREEN ("GO!") and tap first! Tap early and you false-start. Supports 1, 2, or 3 players!</p>
+            <button class="play-btn btn-tap" data-game="reaction">
+              <span>Play Tap Duel ⚡</span>
+            </button>
+          </div>
+        </article>
+
+        <!-- #07 2048 Cute Merge -->
+        <article class="game-card" data-category="puzzle" data-search="2048 cute merge numbers swipe puzzle">
+          <div class="card-art art-2048">
+            <span class="game-num-badge">#07</span>
+            <span class="art-badge">🧩 Solo Puzzle</span>
+            <div class="art-icons">
+              <span class="art-icon float-icon">🍼</span>
+              <span class="art-icon bounce-icon">🧸</span>
+              <span class="art-icon pulse-icon">👑</span>
+            </div>
+          </div>
+          <div class="card-content">
+            <div class="card-header">
+              <h2 class="card-title">2048 Cute Merge</h2>
+              <span class="card-tag tag-yellow">Numbers</span>
+            </div>
+            <p class="card-desc">Swipe or use arrow keys to merge baby tiles all the way up to the golden 2048 Crown!</p>
+            <button class="play-btn btn-2048" data-game="game2048">
+              <span>Play 2048 Merge 👑</span>
+            </button>
+          </div>
+        </article>
+
+        <!-- #08 Word Guess (Wordle) -->
+        <article class="game-card" data-category="puzzle" data-search="word guess wordle 5 letter vocabulary 1p 2p">
+          <div class="card-art art-wordle">
+            <span class="game-num-badge">#08</span>
+            <span class="art-badge">🤖 1P • 👥 2P Word</span>
+            <div class="art-icons">
+              <span class="art-icon bounce-icon">🟩</span>
+              <span class="art-icon float-icon">🟨</span>
+              <span class="art-icon pulse-icon">🔤</span>
+            </div>
+          </div>
+          <div class="card-content">
+            <div class="card-header">
+              <h2 class="card-title">Word Guess (Wordle)</h2>
+              <span class="card-tag tag-mint">5 Letters</span>
+            </div>
+            <p class="card-desc">Crack the secret 5-letter word in 6 tries, or challenge a friend with your own custom word!</p>
+            <button class="play-btn btn-wordle" data-game="wordguess">
+              <span>Play Word Guess 🔤</span>
+            </button>
+          </div>
+        </article>
+
+        <!-- #09 Save the Balloons (Hangman) -->
+        <article class="game-card" data-category="puzzle" data-search="save the balloons hangman word guess 1p 2p">
+          <div class="card-art art-balloon">
+            <span class="game-num-badge">#09</span>
+            <span class="art-badge">🤖 1P • 👥 2P Word</span>
+            <div class="art-icons">
+              <span class="art-icon float-icon">🎈</span>
+              <span class="art-icon bounce-icon">👶</span>
+              <span class="art-icon pulse-icon">💭</span>
+            </div>
+          </div>
+          <div class="card-content">
+            <div class="card-header">
+              <h2 class="card-title">Save the Balloons</h2>
+              <span class="card-tag tag-pink">Hangman</span>
+            </div>
+            <p class="card-desc">Guess the hidden word letter by letter before all 6 pastel balloons pop away!</p>
+            <button class="play-btn btn-balloon" data-game="balloons">
+              <span>Play Balloons 🎈</span>
+            </button>
+          </div>
+        </article>
+
+        <!-- #10 Garden Minesweeper -->
+        <article class="game-card" data-category="puzzle" data-search="garden minesweeper sleeping bees flowers logic">
+          <div class="card-art art-mine">
+            <span class="game-num-badge">#10</span>
+            <span class="art-badge">🧩 Brain Logic</span>
+            <div class="art-icons">
+              <span class="art-icon float-icon">🌷</span>
+              <span class="art-icon bounce-icon">🐝</span>
+              <span class="art-icon pulse-icon">🚩</span>
+            </div>
+          </div>
+          <div class="card-content">
+            <div class="card-header">
+              <h2 class="card-title">Garden Minesweeper</h2>
+              <span class="card-tag tag-mint">Logic</span>
+            </div>
+            <p class="card-desc">Uncover blooming flowers with number clues and flag hidden sleeping bumblebees!</p>
+            <button class="play-btn btn-mine" data-game="minesweeper">
+              <span>Play Minesweeper 🌷</span>
+            </button>
+          </div>
+        </article>
+
+        <!-- #11 Sliding 15-Puzzle -->
+        <article class="game-card" data-category="puzzle" data-search="sliding 15 puzzle numbers tiles 4x4 brain">
+          <div class="card-art art-slide">
+            <span class="game-num-badge">#11</span>
+            <span class="art-badge">🧩 Solo Brain</span>
+            <div class="art-icons">
+              <span class="art-icon bounce-icon">🔢</span>
+              <span class="art-icon float-icon">🧩</span>
+              <span class="art-icon pulse-icon">✨</span>
+            </div>
+          </div>
+          <div class="card-content">
+            <div class="card-header">
+              <h2 class="card-title">Sliding 15-Puzzle</h2>
+              <span class="card-tag tag-purple">4×4 Grid</span>
+            </div>
+            <p class="card-desc">Slide pastel number tiles 1–15 back into order in the fewest moves and fastest time!</p>
+            <button class="play-btn btn-slide" data-game="sliding15">
+              <span>Play 15-Puzzle 🧩</span>
+            </button>
+          </div>
+        </article>
+
+        <!-- #12 Candy Snake -->
+        <article class="game-card" data-category="action" data-search="candy snake caterpillar strawberries arcade action">
+          <div class="card-art art-snake">
+            <span class="game-num-badge">#12</span>
+            <span class="art-badge">⚡ Classic Arcade</span>
+            <div class="art-icons">
+              <span class="art-icon bounce-icon">🐛</span>
+              <span class="art-icon pulse-icon">🍓</span>
+              <span class="art-icon float-icon">🧁</span>
+            </div>
+          </div>
+          <div class="card-content">
+            <div class="card-header">
+              <h2 class="card-title">Candy Snake</h2>
+              <span class="card-tag tag-pink">Arcade</span>
+            </div>
+            <p class="card-desc">Guide the cute pastel caterpillar to eat strawberries &amp; cupcakes without bumping walls!</p>
+            <button class="play-btn btn-snake" data-game="snake">
+              <span>Play Candy Snake 🐛</span>
+            </button>
+          </div>
+        </article>
+
+        <!-- #13 Flappy Duckling -->
+        <article class="game-card" data-category="action" data-search="flappy duckling bird fly pipes tap arcade">
+          <div class="card-art art-flappy">
+            <span class="game-num-badge">#13</span>
+            <span class="art-badge">⚡ Tap to Fly</span>
+            <div class="art-icons">
+              <span class="art-icon bounce-icon">🐥</span>
+              <span class="art-icon float-icon">☁️</span>
+              <span class="art-icon pulse-icon">🌈</span>
+            </div>
+          </div>
+          <div class="card-content">
+            <div class="card-header">
+              <h2 class="card-title">Flappy Duckling</h2>
+              <span class="card-tag tag-cyan">Endless</span>
+            </div>
+            <p class="card-desc">Tap or press Spacebar to flap your baby duckling safely between rainbow candy pipes!</p>
+            <button class="play-btn btn-flappy" data-game="flappy">
+              <span>Play Flappy Duck 🐥</span>
+            </button>
+          </div>
+        </article>
+
+        <!-- #14 Whac-a-Bunny -->
+        <article class="game-card" data-category="action" data-search="whac a bunny pop star speed reflex timer">
+          <div class="card-art art-whac">
+            <span class="game-num-badge">#14</span>
+            <span class="art-badge">⚡ 30s Rush</span>
+            <div class="art-icons">
+              <span class="art-icon bounce-icon">🐰</span>
+              <span class="art-icon pulse-icon">🌟</span>
+              <span class="art-icon float-icon">💣</span>
+            </div>
+          </div>
+          <div class="card-content">
+            <div class="card-header">
+              <h2 class="card-title">Whac-a-Bunny</h2>
+              <span class="card-tag tag-peach">30s Sprint</span>
+            </div>
+            <p class="card-desc">Tap popping bunnies (+1) and golden stars (+3) before time runs out — watch out for sleepy bombs!</p>
+            <button class="play-btn btn-whac" data-game="whac">
+              <span>Play Whac-a-Bunny 🐰</span>
+            </button>
+          </div>
+        </article>
+
+        <!-- #15 Pastel Pong & Brick Breaker -->
+        <article class="game-card" data-category="action" data-search="pastel pong brick breaker paddle ball 1p 2p">
+          <div class="card-art art-pong">
+            <span class="game-num-badge">#15</span>
+            <span class="art-badge">🧱 1P Bricks • 🏓 2P Pong</span>
+            <div class="art-icons">
+              <span class="art-icon bounce-icon">🏓</span>
+              <span class="art-icon pulse-icon">🧱</span>
+              <span class="art-icon float-icon">⭐</span>
+            </div>
+          </div>
+          <div class="card-content">
+            <div class="card-header">
+              <h2 class="card-title">Pastel Pong &amp; Bricks</h2>
+              <span class="card-tag tag-purple">1P &amp; 2P</span>
+            </div>
+            <p class="card-desc">Two arcade classics in one: smash candy bricks solo OR challenge a friend/bot in Pastel Pong!</p>
+            <button class="play-btn btn-pong" data-game="pongbricks">
+              <span>Play Pong &amp; Bricks 🏓</span>
             </button>
           </div>
         </article>
       </section>
+
+      <div id="hub-empty-msg" class="hub-empty-msg hidden">
+        <span>🧸 No matching games found — try another search!</span>
+      </div>
+
+      <!-- Bonus Classics Strip (Preserves Stone Paper Scissor 1P/2P/3P & Memory Cards) -->
+      <section class="bonus-shelf" aria-label="Bonus Classic Games">
+        <div class="bonus-shelf-header">
+          <span class="bonus-pill">🎁 BONUS CLASSICS</span>
+          <span class="bonus-sub">Previously added favorites — always ready to play!</span>
+        </div>
+        <div class="bonus-cards-row">
+          <article class="bonus-mini-card" data-search="stone paper scissor rock 1p 2p 3p">
+            <div class="bonus-mini-icon">✂️</div>
+            <div class="bonus-mini-info">
+              <h3>Stone Paper Scissor</h3>
+              <p>1P vs Machine • 2P Duel • 3P Battle Royale</p>
+            </div>
+            <button class="bonus-play-btn" data-open="view-rps">Play</button>
+          </article>
+
+          <article class="bonus-mini-card" data-search="baby memory cards match flip">
+            <div class="bonus-mini-icon">🧸</div>
+            <div class="bonus-mini-info">
+              <h3>Baby Memory Cards</h3>
+              <p>4×4 cute animal pairs &amp; stopwatch</p>
+            </div>
+            <button class="bonus-play-btn" data-open="view-memo">Play</button>
+          </article>
+        </div>
+      </section>
     </main>
 
     <!-- ====================================================================
-         VIEW 2: ZERO KATA GAME SCREEN
+         VIEW 2: ZERO KATA (TIC-TAC-TOE)
          ==================================================================== -->
     <main id="view-zerokata" class="view-panel">
       <div class="game-view-container">
-        <!-- Subheader with Back Button -->
         <div class="view-top-header">
           <button class="back-to-hub-btn" data-open="view-hub">
-            <span>← All Games</span>
+            <span>← All 15 Games</span>
           </button>
           <div class="view-title-pill">🌸 Zero Kata</div>
           <button id="zk-theme-btn" class="pill-btn small" title="Switch Cute Palette">
@@ -175,7 +483,6 @@
           </button>
         </div>
 
-        <!-- Mode Selection -->
         <section class="mode-section" aria-label="Zero Kata Mode">
           <div class="mode-tabs">
             <button id="zk-mode-pve" class="mode-tab active" data-mode="pve">
@@ -188,13 +495,12 @@
             </button>
           </div>
 
-          <!-- AI Controls (Only visible in PvE Mode) -->
           <div id="zk-ai-controls" class="ai-controls-panel">
             <div class="control-row">
               <span class="control-label">🍼 Bot Level:</span>
               <div class="difficulty-group">
-                <button class="zk-diff-btn" data-diff="easy" title="Casual & crawling">🌸 Crawling</button>
-                <button class="zk-diff-btn active" data-diff="medium" title="Smart & babbling">⚡ Babbling</button>
+                <button class="zk-diff-btn" data-diff="easy" title="Casual &amp; crawling">🌸 Crawling</button>
+                <button class="zk-diff-btn active" data-diff="medium" title="Smart &amp; babbling">⚡ Babbling</button>
                 <button class="zk-diff-btn" data-diff="hard" title="Genius Baby Bot">👑 Baby Genius</button>
               </div>
             </div>
@@ -210,7 +516,6 @@
           </div>
         </section>
 
-        <!-- Scoreboard -->
         <section class="scoreboard" aria-label="Zero Kata Scoreboard">
           <div class="score-card player-1" id="zk-card-p1">
             <div class="avatar-badge" id="zk-avatar-p1">
@@ -243,13 +548,11 @@
           </div>
         </section>
 
-        <!-- Turn Banner -->
         <div class="turn-banner" id="zk-turn-banner" role="status" aria-live="polite">
           <span class="status-avatar" id="zk-status-avatar">👶</span>
           <span class="status-text" id="zk-status-text">Baby Kata's turn! Tap a tile~</span>
         </div>
 
-        <!-- 3x3 Board -->
         <section class="board-wrapper">
           <div class="board" id="zk-board" role="grid" aria-label="Zero Kata 3 by 3 Grid">
             <button class="cell" data-index="0" role="gridcell" aria-label="Top-Left cell"></button>
@@ -262,7 +565,6 @@
             <button class="cell" data-index="7" role="gridcell" aria-label="Bottom-Center cell"></button>
             <button class="cell" data-index="8" role="gridcell" aria-label="Bottom-Right cell"></button>
 
-            <!-- Dynamic Animated SVG Winning Strike Line -->
             <svg class="win-line-overlay" id="zk-win-line-svg" aria-hidden="true">
               <defs>
                 <linearGradient id="winGradient" x1="0%" y1="0%" x2="100%" y2="100%">
@@ -276,7 +578,6 @@
           </div>
         </section>
 
-        <!-- Actions Panel -->
         <section class="actions-panel">
           <button id="zk-restart-btn" class="action-btn primary" title="Next round">
             <span class="btn-icon">🌸</span>
@@ -295,14 +596,13 @@
     </main>
 
     <!-- ====================================================================
-         VIEW 3: STONE PAPER SCISSOR GAME SCREEN (1P, 2P & 3P!)
+         VIEW 3: STONE PAPER SCISSOR (1P, 2P & 3P)
          ==================================================================== -->
     <main id="view-rps" class="view-panel">
       <div class="game-view-container">
-        <!-- Subheader with Back Button -->
         <div class="view-top-header">
           <button class="back-to-hub-btn" data-open="view-hub">
-            <span>← All Games</span>
+            <span>← All 15 Games</span>
           </button>
           <div class="view-title-pill">✂️ Stone Paper Scissor</div>
           <button id="rps-mode-info-btn" class="pill-btn small" title="Mode Details">
@@ -310,7 +610,6 @@
           </button>
         </div>
 
-        <!-- Mode Selector: 1P, 2P, 3P -->
         <section class="mode-section" aria-label="Stone Paper Scissor Modes">
           <div class="mode-tabs rps-mode-tabs">
             <button id="rps-mode-1p" class="mode-tab active" data-mode="1p">
@@ -327,7 +626,6 @@
             </button>
           </div>
 
-          <!-- 3-Player Type Selector (Visible only in 3P mode) -->
           <div id="rps-3p-subcontrols" class="ai-controls-panel hidden">
             <div class="control-row">
               <span class="control-label">🌟 3-Player Setup:</span>
@@ -340,39 +638,31 @@
           </div>
         </section>
 
-        <!-- RPS Scoreboard -->
         <section class="rps-scoreboard" id="rps-scoreboard" aria-label="Scores">
-          <!-- Dynamically filled: 2 cards in 1P/2P, 3 cards in 3P -->
           <div class="rps-score-card p1" id="rps-card-p1">
             <div class="rps-badge" id="rps-badge-p1">👶 You</div>
             <div class="rps-score-val" id="rps-score-p1">0</div>
           </div>
-
           <div class="rps-score-card draw" id="rps-card-draw">
             <div class="rps-badge">🤝 Draws</div>
             <div class="rps-score-val" id="rps-score-draw">0</div>
           </div>
-
           <div class="rps-score-card p2" id="rps-card-p2">
             <div class="rps-badge" id="rps-badge-p2">🤖 Machine</div>
             <div class="rps-score-val" id="rps-score-p2">0</div>
           </div>
-
           <div class="rps-score-card p3 hidden" id="rps-card-p3">
             <div class="rps-badge" id="rps-badge-p3">🤖 Bot 2</div>
             <div class="rps-score-val" id="rps-score-p3">0</div>
           </div>
         </section>
 
-        <!-- RPS Status / Prompt Banner -->
         <div class="turn-banner" id="rps-turn-banner" role="status" aria-live="polite">
           <span class="status-avatar" id="rps-status-avatar">🪨</span>
           <span class="status-text" id="rps-status-text">Pick Stone, Paper, or Scissors!</span>
         </div>
 
-        <!-- RPS Battle Arena / Showdown Stage -->
         <section class="rps-arena" id="rps-arena">
-          <!-- Player 1 Podium -->
           <div class="rps-podium" id="rps-podium-p1">
             <div class="podium-label" id="podium-label-p1">You</div>
             <div class="podium-hand-display" id="hand-display-p1">
@@ -386,7 +676,6 @@
             <div class="countdown-display" id="rps-countdown"></div>
           </div>
 
-          <!-- Player 2 Podium -->
           <div class="rps-podium" id="rps-podium-p2">
             <div class="podium-label" id="podium-label-p2">Machine</div>
             <div class="podium-hand-display" id="hand-display-p2">
@@ -395,7 +684,6 @@
             <div class="podium-choice-name" id="choice-name-p2">-</div>
           </div>
 
-          <!-- Player 3 Podium (Only in 3-Player mode) -->
           <div class="rps-podium hidden" id="rps-podium-p3">
             <div class="podium-label" id="podium-label-p3">Bot 2</div>
             <div class="podium-hand-display" id="hand-display-p3">
@@ -405,7 +693,6 @@
           </div>
         </section>
 
-        <!-- RPS Human Selection Controls -->
         <section class="rps-choices-panel" id="rps-choices-panel">
           <div class="choice-prompt-label" id="choice-prompt-label">Make your move:</div>
           <div class="choices-button-group">
@@ -414,13 +701,11 @@
               <span class="choice-title">Stone</span>
               <span class="choice-beats">Beats Scissor</span>
             </button>
-
             <button class="choice-btn" data-choice="paper" title="Paper">
               <span class="choice-icon">📄</span>
               <span class="choice-title">Paper</span>
               <span class="choice-beats">Beats Stone</span>
             </button>
-
             <button class="choice-btn" data-choice="scissors" title="Scissors">
               <span class="choice-icon">✂️</span>
               <span class="choice-title">Scissor</span>
@@ -429,7 +714,6 @@
           </div>
         </section>
 
-        <!-- RPS Action Controls -->
         <section class="actions-panel">
           <button id="rps-next-round-btn" class="action-btn primary" title="Next shoot">
             <span class="btn-icon">⚡</span>
@@ -450,7 +734,7 @@
       <div class="game-view-container">
         <div class="view-top-header">
           <button class="back-to-hub-btn" data-open="view-hub">
-            <span>← All Games</span>
+            <span>← All 15 Games</span>
           </button>
           <div class="view-title-pill">🧸 Memory Cards</div>
           <button id="memo-restart-top-btn" class="pill-btn small" title="Shuffle &amp; Restart">
@@ -473,10 +757,7 @@
           </div>
         </section>
 
-        <!-- 4x4 Memory Cards Grid -->
-        <section class="memo-grid" id="memo-grid" aria-label="Memory Cards Grid">
-          <!-- 16 cards generated dynamically -->
-        </section>
+        <section class="memo-grid" id="memo-grid" aria-label="Memory Cards Grid"></section>
 
         <section class="actions-panel single">
           <button id="memo-restart-btn" class="action-btn primary">
@@ -486,9 +767,28 @@
       </div>
     </main>
 
+    <!-- ====================================================================
+         VIEW 5: DYNAMIC STAGE FOR THE 14 ARCADE GAMES
+         ==================================================================== -->
+    <main id="view-dynamic" class="view-panel">
+      <div class="game-view-container dyn-view-container">
+        <div class="view-top-header">
+          <button class="back-to-hub-btn" id="dyn-back-btn">
+            <span>← All 15 Games</span>
+          </button>
+          <div class="view-title-pill" id="dyn-title-pill">🎮 Game</div>
+          <button id="dyn-rules-btn" class="pill-btn small" title="Game Rules">
+            <span>💡 Rules</span>
+          </button>
+        </div>
+
+        <div id="dyn-stage" class="dyn-stage"></div>
+      </div>
+    </main>
+
     <!-- Footer -->
     <footer class="footer">
-      <p>Kawaii Game Arcade • Zero Kata &amp; Stone Paper Scissor • Free to Play!</p>
+      <p>Kawaii 15-Game Arcade • Zero Kata &amp; 14 Fun Pastel Games • Free to Play!</p>
     </footer>
   </div>
 
@@ -510,7 +810,7 @@
 
       <div class="modal-actions">
         <button id="modal-play-again-btn" class="modal-btn primary">
-          <span>🎀 Play Next Round</span>
+          <span>🎀 Play Again</span>
         </button>
         <button id="modal-close-btn" class="modal-btn secondary">
           <span>Close 👀</span>
@@ -525,32 +825,29 @@
       <button class="modal-close-corner" id="help-close-x" aria-label="Close Help">✕</button>
       <div class="help-header">
         <span class="help-icon">📖</span>
-        <h2>How to Play Our Games</h2>
+        <h2 id="help-modal-title">Kawaii 15-Game Arcade Guide</h2>
       </div>
 
-      <div class="help-content">
+      <div class="help-content" id="help-modal-body">
         <div class="help-item">
           <span class="help-badge">1</span>
           <div>
-            <strong>🌸 ZERO KATA:</strong>
-            <p>Connect 3 of your cute Baby Kata or Baby Zero pieces in a row to win! Play against the smart Baby Bot or with a friend.</p>
+            <strong>🎮 15 GAMES TO CHOOSE FROM:</strong>
+            <p>Browse all 15 games on the Home screen, filter by category (Board &amp; Party, Brain &amp; Puzzle, Fast Action), or search by name!</p>
           </div>
         </div>
-
         <div class="help-item">
           <span class="help-badge">2</span>
           <div>
-            <strong>✂️ STONE PAPER SCISSOR (1P, 2P &amp; 3P):</strong>
-            <p><strong>Rules:</strong> Stone crushes Scissor, Scissor cuts Paper, Paper covers Stone!</p>
-            <p><strong>🌟 3-Player Rules:</strong> If all 3 pick the same or all 3 different, it's a draw. If two players throw the same winning sign, they both win!</p>
+            <strong>🤖 PLAY SOLO OR WITH FRIENDS:</strong>
+            <p>Many games support 1-Player vs Smart Bot, 2-Player Pass &amp; Play, and even 3-Player Party Battles on the same device!</p>
           </div>
         </div>
-
         <div class="help-item">
           <span class="help-badge">3</span>
           <div>
-            <strong>🧸 BABY MEMORY:</strong>
-            <p>Flip two cards at a time to find matching pairs of cute baby animals!</p>
+            <strong>📱 MOBILE &amp; DESKTOP READY:</strong>
+            <p>Use touch taps, swipes, or on-screen D-pads on phones, and mouse or keyboard arrows/WASD/Spacebar on laptops!</p>
           </div>
         </div>
       </div>
@@ -561,6 +858,9 @@
     </div>
   </div>
 
-  <script src="script.js?v=arcade-hub-v4"></script>
+  <script defer src="games/board-games.js?v=arcade15-v1"></script>
+  <script defer src="games/puzzle-games.js?v=arcade15-v1"></script>
+  <script defer src="games/action-games.js?v=arcade15-v1"></script>
+  <script defer src="script.js?v=arcade15-v1"></script>
 </body>
 </html>

@@ -410,6 +410,7 @@
       // DOM Elements Cache
       this.dom = {
         // Nav & Views
+        appWrapper: document.getElementById('app-wrapper'),
         views: document.querySelectorAll('.view-panel'),
         tabButtons: document.querySelectorAll('.nav-tab-btn'),
         navHomeBtn: document.getElementById('nav-home-btn'),
@@ -417,6 +418,19 @@
         soundIcon: document.getElementById('sound-icon'),
         globalHelpBtn: document.getElementById('global-help-btn'),
         playButtons: document.querySelectorAll('[data-open]'),
+        dynButtons: document.querySelectorAll('[data-game]'),
+
+        // Hub Filter & Search
+        filterPills: document.querySelectorAll('.filter-pill'),
+        hubSearchInput: document.getElementById('hub-search-input'),
+        hubCards: document.querySelectorAll('#hub-games-grid .game-card'),
+        hubEmptyMsg: document.getElementById('hub-empty-msg'),
+
+        // Dynamic 14-Game Stage
+        dynTitlePill: document.getElementById('dyn-title-pill'),
+        dynBackBtn: document.getElementById('dyn-back-btn'),
+        dynRulesBtn: document.getElementById('dyn-rules-btn'),
+        dynStage: document.getElementById('dyn-stage'),
 
         // Modals
         victoryModal: document.getElementById('victory-modal'),
@@ -429,6 +443,8 @@
         modalCloseBtn: document.getElementById('modal-close-btn'),
 
         helpModal: document.getElementById('help-modal'),
+        helpModalTitle: document.getElementById('help-modal-title'),
+        helpModalBody: document.getElementById('help-modal-body'),
         helpCloseX: document.getElementById('help-close-x'),
         helpOkBtn: document.getElementById('help-ok-btn'),
 
@@ -507,6 +523,12 @@
 
       // App State
       this.currentView = 'view-hub';
+      this.activeFilter = 'all';
+      this.dynCleanup = null;
+      this.activeDynGame = null;
+      this.modalPlayAgainCb = null;
+      this.defaultHelpTitle = this.dom.helpModalTitle ? this.dom.helpModalTitle.textContent : '';
+      this.defaultHelpBody = this.dom.helpModalBody ? this.dom.helpModalBody.innerHTML : '';
 
       // Zero Kata State
       this.zkBoardState = Array(9).fill(null);
@@ -547,13 +569,61 @@
       this.initZeroKata();
       this.initRps();
       this.initMemory();
+      if (this.dom.appWrapper) {
+        this.dom.appWrapper.classList.add('hub-wide');
+      }
     }
 
     // ========================================================================
     // GLOBAL NAVIGATION & ROUTER
     // ========================================================================
+    unmountDynamicGame() {
+      if (typeof this.dynCleanup === 'function') {
+        try { this.dynCleanup(); } catch (e) {}
+      }
+      this.dynCleanup = null;
+      this.activeDynGame = null;
+      if (this.dom.dynStage) this.dom.dynStage.innerHTML = '';
+    }
+
+    launchDynamicGame(gameKey) {
+      const reg = window.ArcadeGames && window.ArcadeGames[gameKey];
+      if (!reg) return;
+      this.unmountDynamicGame();
+      this.activeDynGame = reg;
+      this.dom.dynTitlePill.textContent = reg.title;
+      this.switchView('view-dynamic');
+      this.dynCleanup = reg.mount(this.dom.dynStage, this);
+    }
+
+    filterHubGames() {
+      const query = (this.dom.hubSearchInput ? this.dom.hubSearchInput.value : '').trim().toLowerCase();
+      let visibleCount = 0;
+
+      this.dom.hubCards.forEach(card => {
+        const cat = card.dataset.category || 'all';
+        const hay = `${card.dataset.search || ''} ${card.textContent}`.toLowerCase();
+        const catMatch = this.activeFilter === 'all' || cat === this.activeFilter;
+        const searchMatch = !query || hay.includes(query);
+        const show = catMatch && searchMatch;
+        card.classList.toggle('hidden-card', !show);
+        if (show) visibleCount++;
+      });
+
+      if (this.dom.hubEmptyMsg) {
+        this.dom.hubEmptyMsg.classList.toggle('hidden', visibleCount > 0);
+      }
+    }
+
     switchView(targetId) {
+      if (targetId !== 'view-dynamic') {
+        this.unmountDynamicGame();
+      }
       this.currentView = targetId;
+
+      if (this.dom.appWrapper) {
+        this.dom.appWrapper.classList.toggle('hub-wide', targetId === 'view-hub');
+      }
 
       this.dom.views.forEach(v => {
         v.classList.remove('active');
@@ -596,6 +666,47 @@
         });
       });
 
+      // Dynamic 14 Games Launch Buttons
+      this.dom.dynButtons.forEach(btn => {
+        btn.addEventListener('click', () => {
+          this.sound.playClick();
+          this.launchDynamicGame(btn.dataset.game);
+        });
+      });
+
+      if (this.dom.dynBackBtn) {
+        this.dom.dynBackBtn.addEventListener('click', () => {
+          this.sound.playClick();
+          this.switchView('view-hub');
+        });
+      }
+
+      if (this.dom.dynRulesBtn) {
+        this.dom.dynRulesBtn.addEventListener('click', () => {
+          this.sound.playClick();
+          if (this.activeDynGame) {
+            this.openGameRulesModal(this.activeDynGame.title, this.activeDynGame.rules);
+          } else {
+            this.openHelpModal();
+          }
+        });
+      }
+
+      // Hub Category Filter & Search
+      this.dom.filterPills.forEach(pill => {
+        pill.addEventListener('click', () => {
+          this.dom.filterPills.forEach(p => p.classList.remove('active'));
+          pill.classList.add('active');
+          this.activeFilter = pill.dataset.filter;
+          this.sound.playClick();
+          this.filterHubGames();
+        });
+      });
+
+      if (this.dom.hubSearchInput) {
+        this.dom.hubSearchInput.addEventListener('input', () => this.filterHubGames());
+      }
+
       // Global Sound Toggle
       this.dom.globalSoundBtn.addEventListener('click', () => {
         const enabled = this.sound.toggle();
@@ -629,6 +740,12 @@
       this.dom.modalPlayAgainBtn.addEventListener('click', () => {
         this.dom.victoryModal.classList.remove('active');
         this.dom.victoryModal.setAttribute('aria-hidden', 'true');
+        if (typeof this.modalPlayAgainCb === 'function') {
+          const cb = this.modalPlayAgainCb;
+          this.modalPlayAgainCb = null;
+          cb();
+          return;
+        }
         if (this.currentView === 'view-zerokata') {
           this.resetZkRound(false);
         } else if (this.currentView === 'view-rps') {
@@ -645,6 +762,22 @@
     }
 
     openHelpModal() {
+      if (this.dom.helpModalTitle) this.dom.helpModalTitle.textContent = this.defaultHelpTitle;
+      if (this.dom.helpModalBody) this.dom.helpModalBody.innerHTML = this.defaultHelpBody;
+      this.dom.helpModal.classList.add('active');
+      this.dom.helpModal.setAttribute('aria-hidden', 'false');
+    }
+
+    openGameRulesModal(title, rules = []) {
+      if (this.dom.helpModalTitle) this.dom.helpModalTitle.textContent = `${title} — Rules`;
+      if (this.dom.helpModalBody) {
+        this.dom.helpModalBody.innerHTML = rules.map((r, i) => `
+          <div class="help-item">
+            <span class="help-badge">${i + 1}</span>
+            <div><p>${r}</p></div>
+          </div>
+        `).join('');
+      }
       this.dom.helpModal.classList.add('active');
       this.dom.helpModal.setAttribute('aria-hidden', 'false');
     }
@@ -1684,7 +1817,8 @@
     // ========================================================================
     // MODAL WINDOWS
     // ========================================================================
-    openVictoryModal(avatar, title, message, streak = 0) {
+    openVictoryModal(avatar, title, message, streak = 0, onPlayAgain = null) {
+      this.modalPlayAgainCb = onPlayAgain;
       this.dom.modalAvatar.innerHTML = typeof avatar === 'string' && avatar.includes('<svg') ? avatar : `<span style="font-size:2.8rem">${avatar}</span>`;
       this.dom.modalTitle.textContent = title;
       this.dom.modalMessage.textContent = message;
